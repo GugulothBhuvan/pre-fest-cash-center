@@ -1,0 +1,2588 @@
+{
+ "_SYNTHETIC": "SYNTHETIC PLAN DATA aligned to strategy v6 (outputs/model_results_v6.json, slides_content_v6.json). Every account, deal and payment is an illustrative mid-campaign scenario, not a real record. 2026 renewal brands reuse the fictional CampusFest 2025 labels. Edit this file and run `npm run data:plan` to regenerate src/data/bengaluru2026.json.",
+ "dataset": {
+  "id": "bengaluru2026",
+  "label": "Bengaluru Fest 2026 — Live Campaign (synthetic plan data)"
+ },
+ "strategy": {
+  "version": "v6",
+  "scenarios": {
+   "commit": {
+    "banked_L": 5.5,
+    "signed_L": 22
+   },
+   "plan": {
+    "banked_L": 15.88,
+    "signed_L": 34.77,
+    "deals": 45
+   },
+   "stretch": {
+    "banked_L": 28.46,
+    "signed_L": 46.67,
+    "deals": 62
+   }
+  },
+  "ideas": {
+   "E1": "Renewals with proof",
+   "E2": "Referral + alumni intros (warm supply)",
+   "E3": "Intent pilot, 40 accounts",
+   "E4": "Paid-at-booking slots",
+   "E5": "Advance-gated terms (50% advance) — tagged on deals as terms_offer"
+  }
+ },
+ "event": {
+  "event_name": "Bengaluru Fest 2026",
+  "campaign_start": "2026-01-17",
+  "data_as_of": "2026-03-07",
+  "event_starts_at": "2026-04-11T10:00:00+05:30",
+  "event_ends_at": "2026-04-12T20:00:00+05:30"
+ },
+ "windows": {
+  "W1": {
+   "start": "2026-01-17",
+   "end": "2026-02-21",
+   "label": "W1 early close (T−12 to T−7): sign early so Net 30 clears before T"
+  },
+  "W2": {
+   "start": "2026-02-14",
+   "end": "2026-03-21",
+   "label": "W2 advance gate (T−8 to T−3): 50% advance, benefits on receipt"
+  },
+  "W3": {
+   "start": "2026-03-07",
+   "end": "2026-04-04",
+   "label": "W3 paid at booking (T−5 to T−1): turnkey stalls, micro-events"
+  }
+ },
+ "targets": [
+  {
+   "effective_at": "2026-01-17T09:00:00+05:30",
+   "target_version": "2026 Plan (v6)",
+   "qualified_brands_goal": 60,
+   "confirmed_partnerships_goal": 45,
+   "banked_cash_goal_inr": 1587880
+  }
+ ],
+ "team": {
+  "T01": "Riya Kapoor",
+  "T02": "Kabir Shah",
+  "T03": "Meera Iyer",
+  "T05": "Nisha Rao"
+ },
+ "campaigns": [
+  {
+   "sponsor_campaign_id": "SC26-01",
+   "campaign_name": "E1 Renewal with proof report",
+   "channel": "renewal",
+   "owner_id": "T01",
+   "engine": "E1",
+   "objective": "Re-sign 2025 sponsors with the retroactive proof report; sign by T−7"
+  },
+  {
+   "sponsor_campaign_id": "SC26-02",
+   "campaign_name": "E2 Sponsor referral intros",
+   "channel": "introduction",
+   "owner_id": "T05",
+   "engine": "E2",
+   "objective": "One peer-intro ask in every proof meeting"
+  },
+  {
+   "sponsor_campaign_id": "SC26-03",
+   "campaign_name": "E2 Alumni & creator intros",
+   "channel": "introduction",
+   "owner_id": "T05",
+   "engine": "E2",
+   "objective": "Mapped alumni and creator connectors to target brands"
+  },
+  {
+   "sponsor_campaign_id": "SC26-04",
+   "campaign_name": "E2 Partner Interest Form (run-rate)",
+   "channel": "web_inbound",
+   "owner_id": "T02",
+   "engine": "E2",
+   "objective": "2025 warm/inbound run-rate"
+  },
+  {
+   "sponsor_campaign_id": "SC26-05",
+   "campaign_name": "E3 Intent-triggered pilot (40 accounts)",
+   "channel": "intent_trigger",
+   "owner_id": "T02",
+   "engine": "E3",
+   "objective": "Capped pilot: intent trigger + 2 contacts per account"
+  },
+  {
+   "sponsor_campaign_id": "SC26-06",
+   "campaign_name": "E4 Paid-at-booking slots",
+   "channel": "event_slot",
+   "owner_id": "T03",
+   "engine": "E4",
+   "objective": "Turnkey stalls, F&B exclusivity, micro-events at ₹50k; payment is the booking"
+  }
+ ],
+ "accounts": [
+  {
+   "brand_id": "B001",
+   "brand_name": "Beardo",
+   "industry": "Personal care",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-19",
+   "reached": "qualified",
+   "prior_brand_id": "A001",
+   "bml": true
+  },
+  {
+   "brand_id": "B002",
+   "brand_name": "Mosaic Mobility",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-20",
+   "reached": "qualified",
+   "prior_brand_id": "A003",
+   "bml": true
+  },
+  {
+   "brand_id": "B003",
+   "brand_name": "Bramble Active",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-21",
+   "reached": "qualified",
+   "prior_brand_id": "A020",
+   "bml": true
+  },
+  {
+   "brand_id": "B004",
+   "brand_name": "Aster Living",
+   "industry": "Consumer products",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-22",
+   "reached": "qualified",
+   "prior_brand_id": "A012",
+   "bml": true
+  },
+  {
+   "brand_id": "B005",
+   "brand_name": "Juniper Foods",
+   "industry": "Food and beverage",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-23",
+   "reached": "qualified",
+   "prior_brand_id": "A002",
+   "bml": true
+  },
+  {
+   "brand_id": "B006",
+   "brand_name": "Aster Learning",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-19",
+   "reached": "qualified",
+   "prior_brand_id": "A011",
+   "bml": true
+  },
+  {
+   "brand_id": "B007",
+   "brand_name": "Bramble Devices",
+   "industry": "Mobility",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-20",
+   "reached": "qualified",
+   "prior_brand_id": "A019",
+   "bml": true
+  },
+  {
+   "brand_id": "B008",
+   "brand_name": "Aster Wellness",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-21",
+   "reached": "qualified",
+   "prior_brand_id": "A014",
+   "bml": true
+  },
+  {
+   "brand_id": "B009",
+   "brand_name": "Bramble Living",
+   "industry": "Consumer products",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-22",
+   "reached": "qualified",
+   "prior_brand_id": "A022",
+   "bml": true,
+   "last_response": "2026-02-24"
+  },
+  {
+   "brand_id": "B010",
+   "brand_name": "Harbor Beverages",
+   "industry": "Food and beverage",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-23",
+   "reached": "qualified",
+   "prior_brand_id": "A004",
+   "bml": true
+  },
+  {
+   "brand_id": "B011",
+   "brand_name": "Bramble Studio",
+   "industry": "Media",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-19",
+   "reached": "qualified",
+   "prior_brand_id": "A018",
+   "bml": true
+  },
+  {
+   "brand_id": "B012",
+   "brand_name": "Aster Active",
+   "industry": "Food and beverage",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-20",
+   "reached": "qualified",
+   "prior_brand_id": "A010",
+   "bml": true
+  },
+  {
+   "brand_id": "B013",
+   "brand_name": "Bramble Learning",
+   "industry": "Education",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-21",
+   "reached": "qualified",
+   "prior_brand_id": "A021",
+   "bml": true,
+   "last_response": "2026-02-18",
+   "followups": [
+    "2026-02-27"
+   ]
+  },
+  {
+   "brand_id": "B014",
+   "brand_name": "Aster Collective",
+   "industry": "Media",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-22",
+   "reached": "qualified",
+   "prior_brand_id": "A013",
+   "bml": true
+  },
+  {
+   "brand_id": "B015",
+   "brand_name": "Maple Devices",
+   "industry": "Consumer products",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-23",
+   "reached": "qualified",
+   "prior_brand_id": "A006",
+   "bml": true
+  },
+  {
+   "brand_id": "B016",
+   "brand_name": "Bramble Pantry",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-19",
+   "reached": "qualified",
+   "prior_brand_id": "A017",
+   "bml": true
+  },
+  {
+   "brand_id": "B017",
+   "brand_name": "Aster Devices",
+   "industry": "Mobility",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-20",
+   "reached": "engaged",
+   "prior_brand_id": "A009",
+   "bml": true
+  },
+  {
+   "brand_id": "B018",
+   "brand_name": "Aster Studio",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-21",
+   "reached": "engaged",
+   "prior_brand_id": "A008",
+   "bml": true
+  },
+  {
+   "brand_id": "B019",
+   "brand_name": "Aster Works",
+   "industry": "Education",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-22",
+   "reached": "engaged",
+   "prior_brand_id": "A016",
+   "bml": true
+  },
+  {
+   "brand_id": "B020",
+   "brand_name": "Bramble Threads",
+   "industry": "Food and beverage",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-23",
+   "reached": "engaged",
+   "prior_brand_id": "A025",
+   "bml": true
+  },
+  {
+   "brand_id": "B021",
+   "brand_name": "Aster Threads",
+   "industry": "Food and beverage",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-19",
+   "reached": "contacted",
+   "prior_brand_id": "A015",
+   "bml": true
+  },
+  {
+   "brand_id": "B022",
+   "brand_name": "Aster Pantry",
+   "industry": "Consumer products",
+   "owner": "T05",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-20",
+   "reached": "contacted",
+   "prior_brand_id": "A007",
+   "bml": true
+  },
+  {
+   "brand_id": "B023",
+   "brand_name": "Bramble Wellness",
+   "industry": "Mobility",
+   "owner": "T01",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-21",
+   "reached": "contacted",
+   "prior_brand_id": "A024",
+   "bml": true
+  },
+  {
+   "brand_id": "B024",
+   "brand_name": "Bramble Collective",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E1 renewal (2025 sponsor)",
+   "engine": "E1",
+   "campaign": "SC26-01",
+   "first_touch": "2026-01-22",
+   "reached": "contacted",
+   "prior_brand_id": "A023",
+   "bml": true
+  },
+  {
+   "brand_id": "B025",
+   "brand_name": "Indigo Snacks",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-01-21",
+   "reached": "qualified",
+   "bml": true
+  },
+  {
+   "brand_id": "B026",
+   "brand_name": "Saffron Kitchen",
+   "industry": "Mobility",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-01-24",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B027",
+   "brand_name": "Cobalt Rides",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-01-26",
+   "reached": "qualified",
+   "bml": true
+  },
+  {
+   "brand_id": "B028",
+   "brand_name": "Teal Rides",
+   "industry": "Consumer products",
+   "owner": "T05",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-01-28",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B029",
+   "brand_name": "Quartz Learning",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-02",
+   "reached": "qualified",
+   "bml": true
+  },
+  {
+   "brand_id": "B030",
+   "brand_name": "Copper Brew",
+   "industry": "Food and beverage",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-04",
+   "reached": "qualified",
+   "bml": false,
+   "last_response": "2026-03-03"
+  },
+  {
+   "brand_id": "B031",
+   "brand_name": "Monsoon Wear",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-05",
+   "reached": "qualified",
+   "bml": true
+  },
+  {
+   "brand_id": "B032",
+   "brand_name": "Velvet Learning",
+   "industry": "Education",
+   "owner": "T05",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-02-06",
+   "reached": "qualified",
+   "bml": false,
+   "last_response": "2026-02-16",
+   "followups": [
+    "2026-02-25",
+    "2026-03-03"
+   ]
+  },
+  {
+   "brand_id": "B033",
+   "brand_name": "Orchid Labs",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-09",
+   "reached": "qualified",
+   "bml": true
+  },
+  {
+   "brand_id": "B034",
+   "brand_name": "Lantern Media",
+   "industry": "Media",
+   "owner": "T05",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-11",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B035",
+   "brand_name": "Juniper Supply",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-12",
+   "reached": "qualified",
+   "bml": true,
+   "last_response": "2026-03-01"
+  },
+  {
+   "brand_id": "B036",
+   "brand_name": "Quartz Rides",
+   "industry": "Mobility",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-13",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B037",
+   "brand_name": "Ember Brew",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-01-20",
+   "reached": "qualified",
+   "bml": true
+  },
+  {
+   "brand_id": "B038",
+   "brand_name": "Pebble Supply",
+   "industry": "Consumer products",
+   "owner": "T05",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-01-23",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B039",
+   "brand_name": "Lantern Kitchen",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-01-30",
+   "reached": "met",
+   "bml": true
+  },
+  {
+   "brand_id": "B040",
+   "brand_name": "Copper Wear",
+   "industry": "Food and beverage",
+   "owner": "T05",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-03",
+   "reached": "met",
+   "bml": false
+  },
+  {
+   "brand_id": "B041",
+   "brand_name": "Orchid Media",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-02-07",
+   "reached": "met",
+   "bml": true
+  },
+  {
+   "brand_id": "B042",
+   "brand_name": "Monsoon Labs",
+   "industry": "Education",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-10",
+   "reached": "met",
+   "bml": false
+  },
+  {
+   "brand_id": "B043",
+   "brand_name": "Teal Foods",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-12",
+   "reached": "met",
+   "bml": true
+  },
+  {
+   "brand_id": "B044",
+   "brand_name": "Saffron Rides",
+   "industry": "Media",
+   "owner": "T05",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-02-13",
+   "reached": "met",
+   "bml": false
+  },
+  {
+   "brand_id": "B045",
+   "brand_name": "Ember Studio",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-16",
+   "reached": "met",
+   "bml": true
+  },
+  {
+   "brand_id": "B046",
+   "brand_name": "Saffron Learning",
+   "industry": "Mobility",
+   "owner": "T05",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-18",
+   "reached": "met",
+   "bml": false
+  },
+  {
+   "brand_id": "B047",
+   "brand_name": "Harbor Wear",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-02-24",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B048",
+   "brand_name": "Quartz Media",
+   "industry": "Consumer products",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-15",
+   "reached": "met",
+   "bml": false
+  },
+  {
+   "brand_id": "B049",
+   "brand_name": "Juniper Wear",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-17",
+   "reached": "met",
+   "bml": true
+  },
+  {
+   "brand_id": "B050",
+   "brand_name": "Velvet Rides",
+   "industry": "Food and beverage",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-19",
+   "reached": "met",
+   "bml": false
+  },
+  {
+   "brand_id": "B051",
+   "brand_name": "Copper Learning",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-02-21",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B052",
+   "brand_name": "Teal Studio",
+   "industry": "Education",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-23",
+   "reached": "engaged",
+   "bml": false
+  },
+  {
+   "brand_id": "B053",
+   "brand_name": "Monsoon Foods",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-02-26",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B054",
+   "brand_name": "Lantern Rides",
+   "industry": "Media",
+   "owner": "T05",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-02-27",
+   "reached": "engaged",
+   "bml": false
+  },
+  {
+   "brand_id": "B055",
+   "brand_name": "Orchid Kitchen",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-03-02",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B056",
+   "brand_name": "Pebble Labs",
+   "industry": "Mobility",
+   "owner": "T05",
+   "pool": "E2 inbound run-rate",
+   "engine": "E2",
+   "campaign": "SC26-04",
+   "first_touch": "2026-03-03",
+   "reached": "engaged",
+   "bml": false
+  },
+  {
+   "brand_id": "B057",
+   "brand_name": "Saffron Wear",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E2 sponsor referral",
+   "engine": "E2",
+   "campaign": "SC26-02",
+   "first_touch": "2026-03-04",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B058",
+   "brand_name": "Ember Learning",
+   "industry": "Consumer products",
+   "owner": "T05",
+   "pool": "E2 alumni/creator intro",
+   "engine": "E2",
+   "campaign": "SC26-03",
+   "first_touch": "2026-03-05",
+   "reached": "engaged",
+   "bml": false
+  },
+  {
+   "brand_id": "B059",
+   "brand_name": "Nova Analytics",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-16",
+   "reached": "met",
+   "bml": true,
+   "last_response": "2026-03-02"
+  },
+  {
+   "brand_id": "B060",
+   "brand_name": "Kite Analytics",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-17",
+   "reached": "met",
+   "bml": true
+  },
+  {
+   "brand_id": "B061",
+   "brand_name": "Zenith Analytics",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-18",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B062",
+   "brand_name": "Arc Analytics",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-19",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B063",
+   "brand_name": "Helix Analytics",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-20",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B064",
+   "brand_name": "Vista Analytics",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-21",
+   "reached": "engaged",
+   "bml": true
+  },
+  {
+   "brand_id": "B065",
+   "brand_name": "Pulse Analytics",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-22",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B066",
+   "brand_name": "Drift Analytics",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-23",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B067",
+   "brand_name": "Ion Analytics",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-24",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B068",
+   "brand_name": "Sable Analytics",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-25",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B069",
+   "brand_name": "Nova Mobility",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-26",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B070",
+   "brand_name": "Kite Mobility",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-27",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B071",
+   "brand_name": "Zenith Mobility",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-28",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B072",
+   "brand_name": "Arc Mobility",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-16",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B073",
+   "brand_name": "Helix Mobility",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-17",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B074",
+   "brand_name": "Vista Mobility",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-18",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B075",
+   "brand_name": "Pulse Mobility",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-19",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B076",
+   "brand_name": "Drift Mobility",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-20",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B077",
+   "brand_name": "Ion Mobility",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-21",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B078",
+   "brand_name": "Sable Mobility",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-22",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B079",
+   "brand_name": "Nova Foods",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-23",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B080",
+   "brand_name": "Kite Foods",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-24",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B081",
+   "brand_name": "Zenith Foods",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-25",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B082",
+   "brand_name": "Arc Foods",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-26",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B083",
+   "brand_name": "Helix Foods",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-27",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B084",
+   "brand_name": "Vista Foods",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-28",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B085",
+   "brand_name": "Pulse Foods",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-16",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B086",
+   "brand_name": "Drift Foods",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-17",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B087",
+   "brand_name": "Ion Foods",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-18",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B088",
+   "brand_name": "Sable Foods",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-19",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B089",
+   "brand_name": "Nova Learning",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-20",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B090",
+   "brand_name": "Kite Learning",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-21",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B091",
+   "brand_name": "Zenith Learning",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-22",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B092",
+   "brand_name": "Arc Learning",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-23",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B093",
+   "brand_name": "Helix Learning",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-24",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B094",
+   "brand_name": "Vista Learning",
+   "industry": "Food and beverage",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-25",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B095",
+   "brand_name": "Pulse Learning",
+   "industry": "Mobility",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-26",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B096",
+   "brand_name": "Drift Learning",
+   "industry": "Education",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-27",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B097",
+   "brand_name": "Ion Learning",
+   "industry": "Consumer products",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-28",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B098",
+   "brand_name": "Sable Learning",
+   "industry": "Media",
+   "owner": "T02",
+   "pool": "E3 intent pilot (new logo)",
+   "engine": "E3",
+   "campaign": "SC26-05",
+   "first_touch": "2026-02-16",
+   "reached": "contacted",
+   "bml": true
+  },
+  {
+   "brand_id": "B099",
+   "brand_name": "Brew Lane Cafe",
+   "industry": "Education",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-14",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B100",
+   "brand_name": "Gadget Garage",
+   "industry": "Consumer products",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-15",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B101",
+   "brand_name": "Pedal Point",
+   "industry": "Media",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-16",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B102",
+   "brand_name": "Chai Circuit",
+   "industry": "Food and beverage",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-17",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B103",
+   "brand_name": "Ink & Fold",
+   "industry": "Mobility",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-18",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B104",
+   "brand_name": "Fit Forge",
+   "industry": "Education",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-19",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B105",
+   "brand_name": "Pixel Pantry",
+   "industry": "Consumer products",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-20",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B106",
+   "brand_name": "Loop Thrift",
+   "industry": "Media",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-27",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B107",
+   "brand_name": "Bean Theory",
+   "industry": "Food and beverage",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-02-28",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B108",
+   "brand_name": "Grid Games",
+   "industry": "Mobility",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-03-01",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B109",
+   "brand_name": "Snack Shack",
+   "industry": "Education",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-03-02",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B110",
+   "brand_name": "Tote Tribe",
+   "industry": "Consumer products",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-03-03",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B111",
+   "brand_name": "Byte Bistro",
+   "industry": "Media",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-03-04",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B112",
+   "brand_name": "Canvas Corner",
+   "industry": "Food and beverage",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-03-05",
+   "reached": "qualified",
+   "bml": false
+  },
+  {
+   "brand_id": "B113",
+   "brand_name": "Roll Call Rolls",
+   "industry": "Mobility",
+   "owner": "T03",
+   "pool": "E4 slot prospect (local)",
+   "engine": "E4",
+   "campaign": "SC26-06",
+   "first_touch": "2026-03-06",
+   "reached": "qualified",
+   "bml": false
+  }
+ ],
+ "deals": [
+  {
+   "opportunity_id": "O101",
+   "brand_id": "B001",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T01",
+   "window": "W1",
+   "created": "2026-01-20",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-01-27",
+    "negotiating": "2026-02-02",
+    "partner_confirmed": "2026-02-06"
+   },
+   "proposed_value_inr": 200000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-07",
+    "invoiced_inr": 200000,
+    "due_date": "2026-03-09",
+    "received_inr": 200000,
+    "receipt_date": "2026-02-27",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O102",
+   "brand_id": "B002",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W1",
+   "created": "2026-01-20",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-01-28",
+    "negotiating": "2026-02-04",
+    "partner_confirmed": "2026-02-09"
+   },
+   "proposed_value_inr": 150000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-10",
+    "invoiced_inr": 150000,
+    "due_date": "2026-03-12",
+    "received_inr": 150000,
+    "receipt_date": "2026-03-05",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O103",
+   "brand_id": "B003",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W1",
+   "created": "2026-01-21",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-01-29",
+    "negotiating": "2026-02-06",
+    "partner_confirmed": "2026-02-14"
+   },
+   "proposed_value_inr": 125000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-16",
+    "invoiced_inr": 125000,
+    "due_date": "2026-03-18",
+    "received_inr": 125000,
+    "receipt_date": "2026-03-05",
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O104",
+   "brand_id": "B004",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T01",
+   "window": "W1",
+   "created": "2026-01-21",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-01-30",
+    "negotiating": "2026-02-09",
+    "partner_confirmed": "2026-02-19"
+   },
+   "proposed_value_inr": 125000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-20",
+    "invoiced_inr": 125000,
+    "due_date": "2026-03-22",
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O105",
+   "brand_id": "B005",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W1",
+   "created": "2026-01-22",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-02",
+    "negotiating": "2026-02-12",
+    "partner_confirmed": "2026-02-20"
+   },
+   "proposed_value_inr": 120000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-21",
+    "invoiced_inr": 120000,
+    "due_date": "2026-03-23",
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O106",
+   "brand_id": "B006",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W1",
+   "created": "2026-01-22",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-03",
+    "negotiating": "2026-02-13",
+    "partner_confirmed": "2026-02-21"
+   },
+   "proposed_value_inr": 110000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-23",
+    "invoiced_inr": 110000,
+    "due_date": "2026-05-01",
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O107",
+   "brand_id": "B007",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W1",
+   "created": "2026-01-23",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-04",
+    "negotiating": "2026-02-12",
+    "partner_confirmed": "2026-02-20"
+   },
+   "proposed_value_inr": 105000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-24",
+    "invoiced_inr": 105000,
+    "due_date": "2026-03-26",
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O108",
+   "brand_id": "B010",
+   "campaign": "SC26-01",
+   "support_type": "in_kind",
+   "owner": "T01",
+   "window": "W1",
+   "created": "2026-01-24",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-03",
+    "negotiating": "2026-02-10",
+    "partner_confirmed": "2026-02-17"
+   },
+   "proposed_value_inr": 100000
+  },
+  {
+   "opportunity_id": "O109",
+   "brand_id": "B008",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W1",
+   "created": "2026-01-23",
+   "stage": "negotiating",
+   "stage_dates": {
+    "proposal_sent": "2026-02-05",
+    "negotiating": "2026-02-25"
+   },
+   "proposed_value_inr": 105000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O110",
+   "brand_id": "B009",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W1",
+   "created": "2026-01-23",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-09"
+   },
+   "proposed_value_inr": 105000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   },
+   "stall_reason": "budget_freeze"
+  },
+  {
+   "opportunity_id": "O111",
+   "brand_id": "B011",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T01",
+   "window": "W2",
+   "created": "2026-01-24",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-26"
+   },
+   "proposed_value_inr": 95000,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O112",
+   "brand_id": "B012",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W2",
+   "created": "2026-01-26",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-03"
+   },
+   "proposed_value_inr": 95000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 50,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O113",
+   "brand_id": "B013",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T01",
+   "window": "W2",
+   "created": "2026-01-26",
+   "stage": "contacted",
+   "stage_dates": {
+    "contacted": "2026-02-20"
+   },
+   "proposed_value_inr": 90000
+  },
+  {
+   "opportunity_id": "O114",
+   "brand_id": "B014",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W2",
+   "created": "2026-01-27",
+   "stage": "contacted",
+   "stage_dates": {
+    "contacted": "2026-03-02"
+   },
+   "proposed_value_inr": 90000
+  },
+  {
+   "opportunity_id": "O115",
+   "brand_id": "B015",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W1",
+   "created": "2026-01-27",
+   "stage": "contacted",
+   "stage_dates": {
+    "contacted": "2026-02-10"
+   },
+   "proposed_value_inr": 90000
+  },
+  {
+   "opportunity_id": "O116",
+   "brand_id": "B016",
+   "campaign": "SC26-01",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W1",
+   "created": "2026-01-28",
+   "stage": "lost",
+   "stage_dates": {
+    "proposal_sent": "2026-02-06",
+    "lost": "2026-02-25"
+   },
+   "proposed_value_inr": 80000
+  },
+  {
+   "opportunity_id": "O117",
+   "brand_id": "B025",
+   "campaign": "SC26-04",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W1",
+   "created": "2026-01-22",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-02",
+    "negotiating": "2026-02-06",
+    "partner_confirmed": "2026-02-11"
+   },
+   "proposed_value_inr": 85000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-12",
+    "invoiced_inr": 85000,
+    "due_date": "2026-03-14",
+    "received_inr": 85000,
+    "receipt_date": "2026-03-04",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O118",
+   "brand_id": "B026",
+   "campaign": "SC26-02",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W1",
+   "created": "2026-01-27",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-03",
+    "negotiating": "2026-02-11",
+    "partner_confirmed": "2026-02-18"
+   },
+   "proposed_value_inr": 90000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 50,
+    "invoice_date": "2026-02-19",
+    "invoiced_inr": 45000,
+    "due_date": "2026-03-05",
+    "received_inr": 45000,
+    "receipt_date": "2026-02-26",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O119",
+   "brand_id": "B030",
+   "campaign": "SC26-02",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W2",
+   "created": "2026-02-05",
+   "stage": "negotiating",
+   "stage_dates": {
+    "proposal_sent": "2026-02-06",
+    "negotiating": "2026-02-20"
+   },
+   "proposed_value_inr": 65000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   },
+   "stall_reason": "procurement_net60"
+  },
+  {
+   "opportunity_id": "O120",
+   "brand_id": "B027",
+   "campaign": "SC26-04",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-01-27",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-09",
+    "negotiating": "2026-02-16",
+    "partner_confirmed": "2026-02-27"
+   },
+   "proposed_value_inr": 70000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-28",
+    "invoiced_inr": 70000,
+    "due_date": "2026-03-30",
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O121",
+   "brand_id": "B028",
+   "campaign": "SC26-03",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W1",
+   "created": "2026-01-30",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-10",
+    "negotiating": "2026-02-17",
+    "partner_confirmed": "2026-02-24"
+   },
+   "proposed_value_inr": 80000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-24",
+    "invoiced_inr": 80000,
+    "due_date": "2026-03-26",
+    "received_inr": 80000,
+    "receipt_date": "2026-03-02",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O122",
+   "brand_id": "B029",
+   "campaign": "SC26-02",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-02-04",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-12",
+    "negotiating": "2026-02-20",
+    "partner_confirmed": "2026-03-03"
+   },
+   "proposed_value_inr": 75000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 50,
+    "invoice_date": "2026-03-04",
+    "invoiced_inr": 37500,
+    "due_date": "2026-03-18",
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O123",
+   "brand_id": "B033",
+   "campaign": "SC26-02",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-02-10",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-14",
+    "negotiating": "2026-02-19",
+    "partner_confirmed": "2026-02-26"
+   },
+   "proposed_value_inr": 80000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": "2026-02-27",
+    "invoiced_inr": 80000,
+    "due_date": "2026-03-29",
+    "received_inr": 80000,
+    "receipt_date": "2026-03-06",
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O124",
+   "brand_id": "B031",
+   "campaign": "SC26-03",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-02-07",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-16",
+    "negotiating": "2026-02-24",
+    "partner_confirmed": "2026-03-05"
+   },
+   "proposed_value_inr": 85000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O125",
+   "brand_id": "B032",
+   "campaign": "SC26-04",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W2",
+   "created": "2026-02-08",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-18"
+   },
+   "proposed_value_inr": 60000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O126",
+   "brand_id": "B034",
+   "campaign": "SC26-03",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W2",
+   "created": "2026-02-12",
+   "stage": "negotiating",
+   "stage_dates": {
+    "proposal_sent": "2026-02-20",
+    "negotiating": "2026-02-26"
+   },
+   "proposed_value_inr": 70000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 50,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O127",
+   "brand_id": "B036",
+   "campaign": "SC26-02",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W2",
+   "created": "2026-02-15",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-24"
+   },
+   "proposed_value_inr": 80000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O128",
+   "brand_id": "B035",
+   "campaign": "SC26-02",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-02-14",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-24"
+   },
+   "proposed_value_inr": 70000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O129",
+   "brand_id": "B045",
+   "campaign": "SC26-03",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-02-19",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-04"
+   },
+   "proposed_value_inr": 60000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O130",
+   "brand_id": "B046",
+   "campaign": "SC26-03",
+   "support_type": "cash",
+   "owner": "T05",
+   "window": "W2",
+   "created": "2026-02-23",
+   "stage": "contacted",
+   "stage_dates": {
+    "contacted": "2026-02-25"
+   },
+   "proposed_value_inr": 55000
+  },
+  {
+   "opportunity_id": "O131",
+   "brand_id": "B047",
+   "campaign": "SC26-04",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-03-02",
+   "stage": "prospecting",
+   "proposed_value_inr": 50000
+  },
+  {
+   "opportunity_id": "O132",
+   "brand_id": "B059",
+   "campaign": "SC26-05",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-02-18",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-20"
+   },
+   "proposed_value_inr": 90000,
+   "terms_offer": true,
+   "payment": {
+    "advance_pct": 0,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O133",
+   "brand_id": "B060",
+   "campaign": "SC26-05",
+   "support_type": "cash",
+   "owner": "T02",
+   "window": "W2",
+   "created": "2026-02-22",
+   "stage": "contacted",
+   "stage_dates": {
+    "contacted": "2026-02-27"
+   },
+   "proposed_value_inr": 80000
+  },
+  {
+   "opportunity_id": "O134",
+   "brand_id": "B099",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-14",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-14",
+    "partner_confirmed": "2026-02-18"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": "2026-02-18",
+    "invoiced_inr": 50000,
+    "due_date": "2026-02-18",
+    "received_inr": 50000,
+    "receipt_date": "2026-02-18",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O135",
+   "brand_id": "B100",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-15",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-15",
+    "partner_confirmed": "2026-02-20"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": "2026-02-20",
+    "invoiced_inr": 50000,
+    "due_date": "2026-02-20",
+    "received_inr": 50000,
+    "receipt_date": "2026-02-20",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O136",
+   "brand_id": "B101",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-16",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-16",
+    "partner_confirmed": "2026-02-24"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": "2026-02-24",
+    "invoiced_inr": 50000,
+    "due_date": "2026-02-24",
+    "received_inr": 50000,
+    "receipt_date": "2026-02-24",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O137",
+   "brand_id": "B102",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-17",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-17",
+    "partner_confirmed": "2026-02-27"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": "2026-02-27",
+    "invoiced_inr": 50000,
+    "due_date": "2026-02-27",
+    "received_inr": 50000,
+    "receipt_date": "2026-02-27",
+    "utr_recorded": true
+   }
+  },
+  {
+   "opportunity_id": "O138",
+   "brand_id": "B103",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-18",
+   "stage": "partner_confirmed",
+   "stage_dates": {
+    "proposal_sent": "2026-02-18",
+    "partner_confirmed": "2026-03-03"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": "2026-03-03",
+    "invoiced_inr": 50000,
+    "due_date": "2026-03-10",
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O139",
+   "brand_id": "B104",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-19",
+   "stage": "lost",
+   "stage_dates": {
+    "proposal_sent": "2026-02-19",
+    "lost": "2026-02-26"
+   },
+   "proposed_value_inr": 50000
+  },
+  {
+   "opportunity_id": "O140",
+   "brand_id": "B105",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-20",
+   "stage": "lost",
+   "stage_dates": {
+    "proposal_sent": "2026-02-20",
+    "lost": "2026-03-01"
+   },
+   "proposed_value_inr": 50000
+  },
+  {
+   "opportunity_id": "O141",
+   "brand_id": "B106",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-27",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-27"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O142",
+   "brand_id": "B107",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-02-28",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-02-28"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O143",
+   "brand_id": "B108",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-03-01",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-01"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O144",
+   "brand_id": "B109",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-03-02",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-02"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O145",
+   "brand_id": "B110",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-03-03",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-03"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O146",
+   "brand_id": "B111",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-03-04",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-04"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O147",
+   "brand_id": "B112",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-03-05",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-05"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  },
+  {
+   "opportunity_id": "O148",
+   "brand_id": "B113",
+   "campaign": "SC26-06",
+   "support_type": "cash",
+   "owner": "T03",
+   "window": "W3",
+   "created": "2026-03-06",
+   "stage": "proposal_sent",
+   "stage_dates": {
+    "proposal_sent": "2026-03-06"
+   },
+   "proposed_value_inr": 50000,
+   "payment": {
+    "advance_pct": 100,
+    "invoice_date": null,
+    "invoiced_inr": null,
+    "due_date": null,
+    "received_inr": 0,
+    "receipt_date": null,
+    "utr_recorded": false
+   }
+  }
+ ]
+}

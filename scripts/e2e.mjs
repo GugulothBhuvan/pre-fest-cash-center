@@ -1,0 +1,47 @@
+// End-to-end smoke: edit → recompute → persist → reset; upload valid XLSX and invalid CSV.
+import { chromium } from 'playwright-core';
+const BASE = process.env.BASE_URL ?? 'http://localhost:4173';
+const XLSX_PATH = process.env.SPONSOR_XLSX ?? '/home/claude/in/zip/Sponsor Dataset.xlsx';
+const BAD_CSV = process.env.BAD_CSV ?? '/tmp/e2e/opportunity_history.csv';
+const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+const errors = [];
+p.on('pageerror', (e) => errors.push(e.message));
+p.on('dialog', (d) => d.accept());
+const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'} ${m}`); if (!c) process.exitCode = 1; };
+const kpi = async (label) => (await p.locator('.card', { hasText: label }).first().innerText()).split('\n')[1];
+
+await p.goto(`${BASE}/?dataset=bengaluru2026&tab=overview&copilot=0`, { waitUntil: 'networkidle' });
+await p.evaluate(() => localStorage.clear());
+await p.reload({ waitUntil: 'networkidle' });
+const before = await kpi('Confirmed value');
+await p.getByRole('button', { name: 'Deals', exact: true }).click();
+await p.getByLabel('Stage for O126').selectOption('partner_confirmed');
+await p.getByRole('button', { name: 'Overview', exact: true }).click();
+const after = await kpi('Confirmed value');
+ok(before === '₹18.5L' && after === '₹19.2L', `edit O126 → Confirmed recomputes confirmed value ${before} → ${after}`);
+await p.reload({ waitUntil: 'networkidle' });
+ok((await kpi('Confirmed value')) === '₹19.2L', 'edit persists after reload (localStorage)');
+await p.getByRole('button', { name: 'Deals', exact: true }).click();
+await p.getByLabel('UTR recorded for O103').check();
+await p.getByRole('button', { name: 'Overview', exact: true }).click();
+ok(/₹8\.[89]L/.test(await kpi('Banked (UTR)')), `ticking the UTR for O103's ₹1.25L receipt lifts banked ₹7.6L → ${await kpi('Banked (UTR)')}`);
+await p.getByLabel('Reset to original data').click();
+await p.waitForTimeout(200);
+ok((await kpi('Confirmed value')) === '₹18.5L' && (await kpi('Banked (UTR)')) === '₹7.6L', 'reset restores original');
+
+await p.getByRole('radio', { name: /CampusFest 2025/ }).click();
+ok((await kpi('Banked (UTR)')).includes('not recorded'), '2025 banked shows "not recorded"');
+await p.getByLabel('Upload data').click();
+await p.locator('input[type=file]').setInputFiles(BAD_CSV);
+await p.getByText(/validation error/).waitFor();
+const errText = await p.locator('[role=dialog]').innerText();
+ok(/unknown stage "signed"/.test(errText) && /not a number/.test(errText), 'invalid CSV shows validation errors and replaces nothing');
+await p.locator('input[type=file]').setInputFiles(XLSX_PATH);
+await p.getByText(/^Valid:/).waitFor({ timeout: 20000 });
+await p.getByRole('button', { name: 'Replace active dataset' }).click();
+await p.waitForTimeout(300);
+ok((await kpi('Confirmed value')) === '₹22.4L' && /uploaded/.test(await p.locator('main').innerText()), 'valid XLSX upload replaces dataset (₹22.4L reproduced)');
+await p.getByLabel('Reset to original data').click();
+ok(errors.length === 0, `no page errors (${errors.join('; ')})`);
+await b.close();
