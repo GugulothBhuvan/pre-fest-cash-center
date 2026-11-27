@@ -1,0 +1,16 @@
+import { createClient } from '@supabase/supabase-js';
+
+const url = import.meta.env.VITE_SUPABASE_URL as string;
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
+export const supabase = createClient(url, key);
+
+export type UserRole = 'head' | 'core_member' | 'associate';
+
+export interface Profile {
+  id: string;
+  email: string;
+  full_name: string;
+  owner_name: string | null;
+  role: UserRole;
+}

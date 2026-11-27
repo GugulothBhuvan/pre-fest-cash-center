@@ -4,12 +4,15 @@ import { addDays, snapshot } from '../engine/engine';
 import type { Alert } from '../engine/alerts';
 import { fmtSignal, signalReadings, weekNumber } from '../engine/alerts';
 import { LEAD, useStore } from '../state/store';
+import { useAuth } from '../auth/AuthContext';
 import { Badge, Card, Cites } from '../components/ui';
 import { plainText } from '../lib/terms';
 
 export default function Alerts({ alerts }: { alerts: Alert[] }) {
   const { live, asOf, addTask, openDeal, askCopilot, me, mode } = useStore();
-  const leadView = mode === 'analyst' || me === LEAD;
+  const { role } = useAuth();
+  const isHead = role === 'head';
+  const leadView = isHead || mode === 'analyst' || me === LEAD;
   const say = (t: string) => (mode === 'simple' ? plainText(t) : t);
   const [showTable, setShowTable] = useState(false);
   const RANK: Record<string, number> = { Stop: 0, Change: 1, Pending: 2, Info: 3, Hold: 4, Scale: 5 };
@@ -86,7 +89,7 @@ export default function Alerts({ alerts }: { alerts: Alert[] }) {
           <div className="grid gap-2.5 md:grid-cols-2">{teamAlerts.map(renderCard)}</div>
         )}
       </section>
-      {leadAlerts.length > 0 && (
+      {leadAlerts.length > 0 && isHead && (
         <details className="group" open={leadView}>
           <summary className="cursor-pointer list-none">
             <h2 className="inline text-[14px] font-semibold">For the sponsorship lead: strategy signals and channels</h2>
@@ -96,12 +99,12 @@ export default function Alerts({ alerts }: { alerts: Alert[] }) {
           <div className="grid gap-2.5 md:grid-cols-2">{leadAlerts.map(renderCard)}</div>
         </details>
       )}
-      {bets.length > 0 && leadView && (
+      {bets.length > 0 && isHead && (
         <button className="btn justify-self-start" onClick={() => setShowTable((v) => !v)} aria-expanded={showTable}>
           {showTable ? 'Hide' : 'Show'} the signal bands table
         </button>
       )}
-      {bets.length > 0 && leadView && showTable && (
+      {bets.length > 0 && isHead && showTable && (
         <Card title="Six leading signals (strategy v6)" subtitle="Bands centred on Plan. Scale above the upper band · Hold · Change · Stop at or below the lower band. Each is read in its decision week." pad={false}>
           <div className="scroll-x">
             <table className="tbl">

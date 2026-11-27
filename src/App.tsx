@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   LineChart,
   ListTodo,
+  LogOut,
   Menu,
   Moon,
   RotateCcw,
@@ -21,11 +22,12 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useStore, type DatasetId } from './state/store';
+import { useAuth } from './auth/AuthContext';
 import { computeAlerts } from './engine/alerts';
 import { totalDuplicatesDropped } from './engine/engine';
 import Overview from './views/Overview';
 import Today from './views/Today';
-import { HelpPanel, MeSwitcher, ModeToggle, Tour, Welcome } from './components/Guide';
+import { HelpPanel, Tour, Welcome } from './components/Guide';
 import CashCurveView from './views/CashCurve';
 import Channels from './views/Channels';
 import Deals from './views/Deals';
@@ -43,13 +45,12 @@ interface NavItem {
   hint: string;
 }
 
-// Daily pages for everyone; the Analyst group appears only in Analyst mode.
 const MAIN_NAV: NavItem[] = [
   { id: 'home', label: 'Home', icon: House, hint: 'Where the team stands today' },
   { id: 'todo', label: 'My to-dos', icon: ListTodo, hint: 'Your to-dos for today, most urgent first' },
   { id: 'deals', label: 'Deals', icon: Handshake, hint: 'Every sponsor deal, with quick actions' },
   { id: 'tasks', label: 'Tasks', icon: ClipboardList, hint: 'Follow-ups with an owner and a due date' },
-  { id: 'alerts', label: 'Alerts', icon: Bell, hint: 'What needs action, and the lead’s signals' },
+  { id: 'alerts', label: 'Alerts', icon: Bell, hint: 'What needs action, and the lead\'s signals' },
 ];
 const ANALYST_NAV: NavItem[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, hint: 'Funnel, cash and projections' },
@@ -62,8 +63,15 @@ const DATASETS: Array<{ id: DatasetId; short: string; long: string }> = [
   { id: 'campusfest2025', short: 'CampusFest 2025', long: 'CampusFest 2025 source data' },
 ];
 
+const ROLE_BADGE: Record<string, { label: string; color: string }> = {
+  head: { label: 'Head', color: '#7c3aed' },
+  core_member: { label: 'Core Team', color: '#0284c7' },
+  associate: { label: 'Associate', color: '#059669' },
+};
+
 export default function App() {
   const s = useStore();
+  const { profile, role, signOut } = useAuth();
   const { copilotOpen, setCopilotOpen } = s;
   const [uploadOpen, setUploadOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -71,8 +79,14 @@ export default function App() {
   const urgent = alerts.filter((a) => (a.level === 'Stop' || a.level === 'Change') && (a.area === 'Cash' || a.area === 'Pipeline' || a.area === 'Target')).length;
   const mainRef = useRef<HTMLDivElement>(null);
   const analyst = s.mode === 'analyst';
-  const visible = [...MAIN_NAV, ...(analyst ? ANALYST_NAV : [])];
-  const tab = visible.some((t) => t.id === s.tab) ? s.tab : 'home';
+  const isAssociate = role === 'associate';
+  const isHead = role === 'head';
+
+  // Associates skip 'home' (team view) — land on 'todo'
+  const visibleMain = isAssociate ? MAIN_NAV.filter((n) => n.id !== 'home') : MAIN_NAV;
+  const visible = [...visibleMain, ...(analyst ? ANALYST_NAV : [])];
+  const tab = visible.some((t) => t.id === s.tab) ? s.tab : (isAssociate ? 'todo' : 'home');
+
   useEffect(() => {
     window.scrollTo?.({ top: 0 });
     setNavOpen(false);
@@ -87,6 +101,7 @@ export default function App() {
   const fest = s.raw.event.event_starts_at.slice(0, 10);
   const daysToFest = Math.round((Date.parse(`${fest}T12:00:00Z`) - Date.parse(`${s.asOf}T12:00:00Z`)) / 86_400_000);
   const current = visible.find((t) => t.id === tab);
+  const badge = ROLE_BADGE[role] ?? ROLE_BADGE.associate;
 
   const navButton = (t: NavItem) => {
     const active = tab === t.id;
@@ -115,14 +130,11 @@ export default function App() {
 
   const sidebar = (
     <nav aria-label="Main" className="flex h-full flex-col gap-1 p-2.5">
-      <ul className="grid gap-0.5">{MAIN_NAV.map(navButton)}</ul>
+      <ul className="grid gap-0.5">{visibleMain.map(navButton)}</ul>
       <ul className="mt-0.5 grid gap-0.5">
         <li>
           <button
-            onClick={() => {
-              setCopilotOpen((o) => !o);
-              setNavOpen(false);
-            }}
+            onClick={() => { setCopilotOpen((o) => !o); setNavOpen(false); }}
             aria-pressed={copilotOpen}
             data-tour="copilot"
             title="Ask questions in plain English; it answers from our data"
@@ -143,10 +155,7 @@ export default function App() {
       )}
       <div className="mt-auto grid gap-0.5 border-t pt-2" style={{ borderColor: 'var(--border)' }}>
         <button
-          onClick={() => {
-            s.setHelpOpen(true);
-            setNavOpen(false);
-          }}
+          onClick={() => { s.setHelpOpen(true); setNavOpen(false); }}
           data-tour="help"
           className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13.5px] font-medium"
           style={{ color: 'var(--text-2)' }}
@@ -175,9 +184,8 @@ export default function App() {
             </div>
           </div>
           <div className="order-3 flex w-full flex-wrap items-center gap-2 sm:order-2 sm:w-auto">
-            <MeSwitcher />
-            <ModeToggle />
-            {analyst && (
+            {/* Dataset switcher & as-of: head only */}
+            {isHead && analyst && (
               <>
                 <div role="group" aria-label="Dataset" className="flex shrink-0 overflow-hidden rounded-md border text-[12.5px]" style={{ borderColor: 'var(--border)' }}>
                   {DATASETS.map((d) => (
@@ -210,7 +218,8 @@ export default function App() {
             )}
           </div>
           <div className="order-2 flex items-center gap-1.5 sm:order-3">
-            {analyst && (
+            {/* Upload & Reset: head only */}
+            {isHead && analyst && (
               <>
                 <button className="btn !px-2 md:!px-2.5" onClick={() => setUploadOpen(true)} title="Upload CSV / XLSX of the same schema" aria-label="Upload data">
                   <Upload size={14} />
@@ -232,6 +241,16 @@ export default function App() {
             <button className="btn !px-2" onClick={s.toggleTheme} aria-label="Toggle light/dark">
               {s.theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
             </button>
+            {/* User badge + sign out */}
+            <div className="flex items-center gap-1.5">
+              <span className="hidden rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-white sm:inline" style={{ background: badge.color }}>
+                {badge.label}
+              </span>
+              <span className="faint hidden text-[12px] sm:inline">{profile?.full_name || profile?.email}</span>
+              <button className="btn !px-2" onClick={() => signOut()} title="Sign out" aria-label="Sign out">
+                <LogOut size={14} />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -261,7 +280,7 @@ export default function App() {
         <div className={`min-w-0 flex-1 px-3 pb-8 pt-3 sm:px-4 ${copilotOpen ? 'xl:pr-[432px]' : ''}`}>
           <main ref={mainRef} className="mx-auto min-w-0 max-w-[1360px]">
             <DatasetBanner key={s.datasetId} />
-            {tab === 'home' && <Today scope="team" />}
+            {tab === 'home' && !isAssociate && <Today scope="team" />}
             {tab === 'todo' && <Today scope="me" />}
             {tab === 'overview' && <Overview />}
             {tab === 'cash' && <CashCurveView />}
@@ -306,10 +325,7 @@ function Toasts() {
           {t.action && (
             <button
               className="btn !min-h-0 !py-1 text-xs font-semibold"
-              onClick={() => {
-                t.action!.run();
-                dismissToast(t.id);
-              }}
+              onClick={() => { t.action!.run(); dismissToast(t.id); }}
             >
               {t.action.label}
             </button>

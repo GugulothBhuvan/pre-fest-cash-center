@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Check, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useStore } from '../state/store';
+import { useAuth } from '../auth/AuthContext';
 import { addDays, snapshot } from '../engine/engine';
 import type { Task } from '../engine/types';
 import { Card, Tag } from '../components/ui';
@@ -8,14 +9,22 @@ import { shortDate } from '../lib/format';
 
 export default function Tasks() {
   const { tasks, addTask, updateTask, removeTask, live, asOf, openDeal } = useStore();
+  const { role, ownerName } = useAuth();
+  const isAssociate = role === 'associate';
+  const isHead = role === 'head';
   const snap = useMemo(() => snapshot(live, asOf), [live, asOf]);
   const owners = useMemo(() => [...new Set([...live.tables.opp_history.map((h) => h.owner_name), ...tasks.map((t) => t.owner)])].filter(Boolean).sort(), [live, tasks]);
   const [filter, setFilter] = useState<'open' | 'done' | 'all'>('open');
   const [editing, setEditing] = useState<string | null>(null);
-  const blank = { title: '', owner: owners[0] ?? '', deadline: addDays(asOf, 3), deal_id: '' };
+  const blank = { title: '', owner: isAssociate ? (ownerName ?? owners[0] ?? '') : (owners[0] ?? ''), deadline: addDays(asOf, 3), deal_id: '' };
   const [form, setForm] = useState(blank);
 
-  const shown = tasks.filter((t) => filter === 'all' || t.status === filter).sort((a, b) => a.deadline.localeCompare(b.deadline));
+  // Associates only see their own tasks
+  const shown = tasks
+    .filter((t) => filter === 'all' || t.status === filter)
+    .filter((t) => isAssociate ? t.owner === ownerName : true)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline));
+
   const submit = () => {
     if (!form.title.trim()) return;
     if (editing) {
@@ -46,7 +55,7 @@ export default function Tasks() {
           <div className="grid grid-cols-2 gap-2">
             <label className="grid gap-1">
               <span className="muted text-xs">Owner</span>
-              <input className="input" list="owners" value={form.owner} onChange={(e) => setForm({ ...form, owner: e.target.value })} />
+              <input className="input" list="owners" value={form.owner} onChange={(e) => !isAssociate && setForm({ ...form, owner: e.target.value })} disabled={isAssociate} />
               <datalist id="owners">
                 {owners.map((o) => (
                   <option key={o} value={o} />
@@ -136,9 +145,12 @@ export default function Tasks() {
                   <button className="btn" onClick={() => startEdit(t)} aria-label="Edit task">
                     <Pencil size={13} />
                   </button>
-                  <button className="btn" onClick={() => removeTask(t.id)} aria-label="Delete task">
-                    <Trash2 size={13} />
-                  </button>
+                  {/* Only head can delete others' tasks; associate/core can delete own */}
+                  {(isHead || t.owner === ownerName) && (
+                    <button className="btn" onClick={() => removeTask(t.id)} aria-label="Delete task">
+                      <Trash2 size={13} />
+                    </button>
+                  )}
                 </li>
               );
             })}

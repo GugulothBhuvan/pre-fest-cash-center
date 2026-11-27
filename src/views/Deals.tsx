@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Bot, Check, ClipboardPlus, Pencil, Search, Stethoscope, Undo2 } from 'lucide-react';
 import { LEAD, useStore } from '../state/store';
+import { useAuth } from '../auth/AuthContext';
 import { addDays } from '../engine/engine';
 import { Term } from '../components/Guide';
 import { isStalled, snapshot } from '../engine/engine';
@@ -11,11 +12,14 @@ import { inr, lakh, shortDate, STAGE_LABEL } from '../lib/format';
 
 export default function Deals() {
   const { live, asOf, editDeal, edits, undoLastEdit, openDeal, me, addTask, askCopilot, notify } = useStore();
+  const { role, ownerName } = useAuth();
+  const isAssociate = role === 'associate';
   const [editing, setEditing] = useState(false);
   const snap = useMemo(() => snapshot(live, asOf), [live, asOf]);
   const owners = useMemo(() => [...new Set(live.tables.opp_history.map((h) => h.owner_name))].sort(), [live]);
   const [q, setQ] = useState('');
   const [stage, setStage] = useState('open');
+  // Associates: locked to their own owner, can't change filter
   const [owner, setOwner] = useState(() => (me && me !== LEAD ? me : ''));
   const [staleOnly, setStaleOnly] = useState(false);
   const [showPay, setShowPay] = useState(false);
@@ -24,7 +28,7 @@ export default function Deals() {
 
   const rows = snap.opps
     .filter((o) => (stage === 'all' ? true : stage === 'open' ? o.open : o.stage === stage))
-    .filter((o) => !owner || o.owner_name === owner)
+    .filter((o) => isAssociate ? o.owner_name === (ownerName ?? me) : (!owner || o.owner_name === owner))
     .filter((o) => !staleOnly || isStalled(o))
     .filter((o) => !q || `${o.opportunity_id} ${o.brand_name} ${o.originating_campaign_name}`.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => a.opportunity_id.localeCompare(b.opportunity_id));
@@ -48,7 +52,7 @@ export default function Deals() {
             </option>
           ))}
         </select>
-        <select className="input" value={owner} onChange={(e) => setOwner(e.target.value)} aria-label="Owner filter">
+        <select className="input" value={owner} onChange={(e) => !isAssociate && setOwner(e.target.value)} aria-label="Owner filter" disabled={isAssociate}>
           <option value="">All owners</option>
           {owners.map((o) => (
             <option key={o}>{o}</option>
@@ -70,17 +74,20 @@ export default function Deals() {
             <Undo2 size={14} /> Undo ({edits.length})
           </button>
         )}
-        <button className={`btn ${editing ? 'btn-primary' : ''}`} onClick={() => setEditing((e) => !e)} aria-pressed={editing}>
-          {editing ? (
-            <>
-              <Check size={14} /> Done editing
-            </>
-          ) : (
-            <>
-              <Pencil size={14} /> Edit deals
-            </>
-          )}
-        </button>
+        {/* Associates cannot edit deals */}
+        {!isAssociate && (
+          <button className={`btn ${editing ? 'btn-primary' : ''}`} onClick={() => setEditing((e) => !e)} aria-pressed={editing}>
+            {editing ? (
+              <>
+                <Check size={14} /> Done editing
+              </>
+            ) : (
+              <>
+                <Pencil size={14} /> Edit deals
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       {!editing && (

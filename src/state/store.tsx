@@ -3,6 +3,7 @@ import raw2025 from '../data/campusfest2025.json';
 import raw2026 from '../data/bengaluru2026.json';
 import { applyEdits, clean, defaultAsOf } from '../engine/engine';
 import type { CleanDataset, DealEdit, RawDataset, Task } from '../engine/types';
+import type { UserRole } from '../lib/supabase';
 
 export type DatasetId = 'campusfest2025' | 'bengaluru2026';
 
@@ -98,6 +99,10 @@ interface Store {
   setTourStep: (n: number | null) => void;
   helpOpen: boolean;
   setHelpOpen: (v: boolean) => void;
+  /** Auth-driven RBAC fields (injected by StoreProvider when AuthProvider is present). */
+  role: UserRole;
+  authOwnerName: string | null;
+  setAuthRole: (role: UserRole, ownerName: string | null) => void;
 }
 
 export const LEAD = 'Sponsorship lead';
@@ -141,7 +146,10 @@ function initialDataset(): DatasetId {
   return 'bengaluru2026';
 }
 
-export function StoreProvider({ children }: { children: ReactNode }) {
+export function StoreProvider({ children, role: initRole = 'head', authOwnerName: initOwner = null }: { children: ReactNode; role?: UserRole; authOwnerName?: string | null }) {
+  const [role, setRole] = useState<UserRole>(initRole);
+  const [authOwnerName, setAuthOwnerName] = useState<string | null>(initOwner);
+  const setAuthRole = useCallback((r: UserRole, o: string | null) => { setRole(r); setAuthOwnerName(o); }, []);
   const [datasetId, setDatasetIdState] = useState<DatasetId>(initialDataset);
   const [state, setState] = useState<Record<DatasetId, Persisted>>(() => ({ campusfest2025: load('campusfest2025'), bengaluru2026: load('bengaluru2026') }));
   const [storageWarning, setWarning] = useState<string | null>(null);
@@ -220,6 +228,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setTab('todo');
     setTourStep(0);
   }, []);
+
+  // Sync role → me and mode whenever auth role changes
+  useEffect(() => {
+    if (role === 'head') {
+      setMeState(LEAD);
+      setModeState('analyst');
+    } else if (role === 'core_member') {
+      setMeState(authOwnerName ?? '');
+      setModeState('analyst');
+    } else {
+      // associate
+      setMeState(authOwnerName ?? '');
+      setModeState('simple');
+    }
+  }, [role, authOwnerName]);
 
   const cur = state[datasetId];
   const raw = cur.uploaded ?? ORIGINALS[datasetId];
@@ -341,6 +364,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     },
     helpOpen,
     setHelpOpen,
+    role,
+    authOwnerName,
+    setAuthRole,
   };
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
