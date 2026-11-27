@@ -11,7 +11,7 @@ It answers one question: *how much sponsor cash will be in the bank before the f
 
 ![Overview](docs/screenshots/1280-bengaluru2026-overview.png)
 
-**Live app:** _add the Vercel URL here after deploying_ · **Strategy and calculations:** `Bengaluru_Fest_2026_Growth_APM_Strategy_v7.md` (submitted alongside the deck)
+**Live app:** https://pre-fest-cash-center.vercel.app · **Strategy and calculations:** `Bengaluru_Fest_2026_Growth_APM_Strategy_v7.md` (submitted alongside the deck)
 
 ## Research and sources
 
