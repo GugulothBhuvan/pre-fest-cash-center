@@ -39,11 +39,11 @@ export default function Deals() {
   return (
     <div className="grid gap-3">
       <div className="card flex flex-wrap items-center gap-2 px-3 py-2">
-        <label className="relative">
-          <Search size={14} className="faint absolute left-2 top-2" />
-          <input className="input w-48 pl-7" placeholder="Search id, brand, campaign" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search deals" />
+        <label className="relative w-full sm:w-auto">
+          <Search size={14} className="faint absolute left-2 top-2.5 sm:top-2" />
+          <input className="input w-full pl-7 sm:w-48" placeholder="Search id, brand, campaign" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search deals" />
         </label>
-        <select className="input" value={stage} onChange={(e) => setStage(e.target.value)} aria-label="Stage filter">
+        <select className="input min-w-[120px] flex-1 sm:flex-none" value={stage} onChange={(e) => setStage(e.target.value)} aria-label="Stage filter">
           <option value="all">All stages</option>
           <option value="open">Open only</option>
           {ALL_STAGES.map((s) => (
@@ -52,7 +52,7 @@ export default function Deals() {
             </option>
           ))}
         </select>
-        <select className="input" value={owner} onChange={(e) => !isAssociate && setOwner(e.target.value)} aria-label="Owner filter" disabled={isAssociate}>
+        <select className="input min-w-[120px] flex-1 sm:flex-none" value={owner} onChange={(e) => !isAssociate && setOwner(e.target.value)} aria-label="Owner filter" disabled={isAssociate}>
           <option value="">All owners</option>
           {owners.map((o) => (
             <option key={o}>{o}</option>

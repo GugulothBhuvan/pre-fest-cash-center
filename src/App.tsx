@@ -243,7 +243,7 @@ export default function App() {
             </button>
             {/* User badge + sign out */}
             <div className="flex items-center gap-1.5">
-              <span className="hidden rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-white sm:inline" style={{ background: badge.color }}>
+              <span className="rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-white" style={{ background: badge.color }}>
                 {badge.label}
               </span>
               <span className="faint hidden text-[12px] sm:inline">{profile?.full_name || profile?.email}</span>

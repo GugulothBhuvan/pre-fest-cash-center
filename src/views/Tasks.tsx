@@ -52,7 +52,7 @@ export default function Tasks() {
             <span className="muted text-xs">Title</span>
             <input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Call Mosaic Mobility about the unpaid advance" required />
           </label>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <label className="grid gap-1">
               <span className="muted text-xs">Owner</span>
               <input className="input" list="owners" value={form.owner} onChange={(e) => !isAssociate && setForm({ ...form, owner: e.target.value })} disabled={isAssociate} />
@@ -142,15 +142,17 @@ export default function Tasks() {
                       {t.source !== 'manual' && <Tag>{t.source === 'copilot' ? 'copilot' : 'stall drawer'}</Tag>}
                     </div>
                   </div>
-                  <button className="btn" onClick={() => startEdit(t)} aria-label="Edit task">
-                    <Pencil size={13} />
-                  </button>
-                  {/* Only head can delete others' tasks; associate/core can delete own */}
-                  {(isHead || t.owner === ownerName) && (
-                    <button className="btn" onClick={() => removeTask(t.id)} aria-label="Delete task">
-                      <Trash2 size={13} />
+                  <div className="flex shrink-0 gap-1">
+                    <button className="btn" onClick={() => startEdit(t)} aria-label="Edit task">
+                      <Pencil size={13} />
                     </button>
-                  )}
+                    {/* Only head can delete others' tasks; associate/core can delete own */}
+                    {(isHead || t.owner === ownerName) && (
+                      <button className="btn" onClick={() => removeTask(t.id)} aria-label="Delete task">
+                        <Trash2 size={13} />
+                      </button>
+                    )}
+                  </div>
                 </li>
               );
             })}
