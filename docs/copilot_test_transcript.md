@@ -90,7 +90,7 @@ Sources: SC01, O048, O036, O027, O054, O057, O045, O042, O039, O033, O051, O030,
 ```text
 Not in data: "payments / receipts / banked cash" is not recorded in CampusFest 2025 (source data). I will not estimate it.
 Use confirmed cash (support_type = cash at partner_confirmed) as the closest recorded figure; it is a commitment, not money received.
-Not recorded here: payments, invoices, receipts, banked cash, advance %, UTR; city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment.
+Not recorded here: payments, invoices, receipts, banked cash, advance %, UTR; city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment; activation visitor uplift (footfall at sponsor stalls); competitor fests and who sponsors them; student demographics (year, branch, hometown); weather or event-day attendance.
 
 What is recorded: confirmed cash ₹20.0L (₹20,00,000) across 20 confirmed cash deals — a commitment, not money received. An assumption-based estimate of pre-fest cash (25% pre-fest share, PRIMARY) is ₹5.0L; it is not banked cash.
 Evidence: DATA (2025 source records) · estimate tagged PRIMARY · as of 20 Apr.
@@ -106,7 +106,7 @@ Sources: O004, O021, O011, O012, O015, O017, O025, O022, O010, O008, O026, O014,
 ```text
 Not in data: "city / location" is not recorded in CampusFest 2025 (source data). I will not estimate it.
 Brands carry only a broad industry; there is no geography field.
-Not recorded here: payments, invoices, receipts, banked cash, advance %, UTR; city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment.
+Not recorded here: payments, invoices, receipts, banked cash, advance %, UTR; city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment; activation visitor uplift (footfall at sponsor stalls); competitor fests and who sponsors them; student demographics (year, branch, hometown); weather or event-day attendance.
 ```
 
 ### 8. What's our CAC by channel?
@@ -117,7 +117,7 @@ Not recorded here: payments, invoices, receipts, banked cash, advance %, UTR; ci
 ```text
 Not in data: "CAC / spend" is not recorded in CampusFest 2025 (source data). I will not estimate it.
 There is no spend or cost table, so CAC and cost per lead cannot be computed. Attempts per channel are available as an effort proxy.
-Not recorded here: payments, invoices, receipts, banked cash, advance %, UTR; city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment.
+Not recorded here: payments, invoices, receipts, banked cash, advance %, UTR; city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment; activation visitor uplift (footfall at sponsor stalls); competitor fests and who sponsors them; student demographics (year, branch, hometown); weather or event-day attendance.
 ```
 
 ### 9. Which deals are stalled?
@@ -257,12 +257,12 @@ Sources: O101, O102, O117, O118, O121, O134, O135, O136, O137, O103, O104, O105,
 *Tools:* `get_signals({})`
 
 ```text
-3 of 6 leading signals are failing (Change/Stop): E5 Advance accepted, first 15 proposals, E3 Intent pilot accounts engaged, of 40, Cash Banked by T−5 (UTR).
+3 of 6 leading signals are failing (Change/Stop): E5 Advance accepted, first 15 proposals, E3 Funded-startup pilot accounts engaged, of 40, Cash Banked by T−5 (UTR).
 All six as of 7 Mar:
 • E2 Warm leads per week (decided in Wk 3): 4.7/wk (14 new E2 leads, trailing 3 weeks) vs plan 4.8/wk → Hold. Hold; keep one peer-intro ask in every proof meeting
 • E1 Renewal LOIs, of 24 (decided in Wk 4): 9 of 24 (negotiating or signed) vs plan 8.4 → Hold. Hold; push signed renewals to invoice by T−7
 • E5 Advance accepted, first 15 proposals (decided in Wk 4): 27% (4 of first 15 offered) vs plan 35% → Change. Lead with the perk (prime booth, 10% bonus inventory) or offer the 60% milestone split
-• E3 Intent pilot accounts engaged, of 40 (decided in Wk 4): 6 of 40 accounts vs plan 8 → Change. Change the trigger type and second contact
+• E3 Funded-startup pilot accounts engaged, of 40 (decided in Wk 4): 6 of 40 accounts vs plan 8 → Change. Change the trigger type and second contact
 • E4 Slots paid, of first 15 offered (decided in Wk 6): 4 paid of first 15 offered vs plan 4.5 → Hold. Hold; sell the remaining 15
 • Cash Banked by T−5 (UTR) (decided in Wk 8): ₹7.60L banked with UTR vs plan ₹9.3L → Change. Collections sprint: chase every invoice due before T and every receipt without a UTR.
 Evidence: SYNTHETIC (2026 plan data) · bands from the v6 strategy · as of 7 Mar.
@@ -395,7 +395,7 @@ Sources: O101, O102, O103, O104, O105, O106, O107, O108, O117, O118, O120, O121,
 ```text
 Not in data: "city / location" is not recorded in Bengaluru Fest 2026 — Live Campaign (synthetic plan data). I will not estimate it.
 Brands carry only a broad industry; there is no geography field.
-Not recorded here: city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment.
+Not recorded here: city / location of brands; CAC, marketing spend, cost per lead; brand revenue, company size, employee count; sponsor tier; NPS / sponsor satisfaction; deliverable fulfilment; activation visitor uplift (footfall at sponsor stalls); competitor fests and who sponsors them; student demographics (year, branch, hometown); weather or event-day attendance.
 ```
 
 ### 24. We're behind on cash: what now?
@@ -407,7 +407,7 @@ Not recorded here: city / location of brands; CAC, marketing spend, cost per lea
 Behind plan: ₹7.6L banked vs ₹9.3L on the plan line today (82%, Change band, gap ₹1.7L). 35 days to the fest (T−4.9 wk).
 • Projected pre-fest banked ₹15.6L vs goal ₹15.9L [ASSUMPTION-weighted].
 • ₹2.0L received but not counted: no UTR recorded yet.
-• Signals in Change/Stop: E5 Advance accepted, first 15 proposals 27% (4 of first 15 offered) vs 35%; E3 Intent pilot accounts engaged, of 40 6 of 40 accounts vs 8; Cash Banked by T−5 (UTR) ₹7.60L banked with UTR vs ₹9.3L.
+• Signals in Change/Stop: E5 Advance accepted, first 15 proposals 27% (4 of first 15 offered) vs 35%; E3 Funded-startup pilot accounts engaged, of 40 6 of 40 accounts vs 8; Cash Banked by T−5 (UTR) ₹7.60L banked with UTR vs ₹9.3L.
 • 6 stalled deals hold ₹5.0L.
 
 Why (largest stalled deals):
@@ -438,7 +438,7 @@ Sources: B048, B045, B049, B046, B050, B051, B052, B047, B053, B054, B055, B056,
 ```text
 Main reasons: ₹2.0L has arrived without a UTR, so it doesn't count as banked; 6 stalled deals hold ₹5.0L; 3 leading signals are in Change/Stop.
 • E5 Advance accepted, first 15 proposals: 27% (4 of first 15 offered) vs plan 35% → Change.
-• E3 Intent pilot accounts engaged, of 40: 6 of 40 accounts vs plan 8 → Change.
+• E3 Funded-startup pilot accounts engaged, of 40: 6 of 40 accounts vs plan 8 → Change.
 • Cash Banked by T−5 (UTR): ₹7.60L banked with UTR vs plan ₹9.3L → Change.
 Stalled deals and causes:
 • O110 Bramble Living, ₹1.1L, Proposal sent 26 d: Budget freeze (recorded)

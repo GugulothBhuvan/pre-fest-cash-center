@@ -16,8 +16,8 @@ export const BAND_PLAIN: Record<AlertLevel, string> = {
 export const BAND_ACTION_PLAIN: Record<'Scale' | 'Hold' | 'Change' | 'Stop', string> = {
   Scale: 'We are ahead. Keep going and sell the extra slots.',
   Hold: 'Stay on plan: chase payments due this week and get the bank reference for every payment received.',
-  Change: 'Run a collections sprint: chase every invoice due before the fest, and get the bank reference for every payment already received.',
-  Stop: 'Tell the fest head today, and invoice the pre-fest milestones (60% of the fee) now.',
+  Change: 'Run a collections sprint: invoice the pre-fest milestones (60% of the fee) now, chase every invoice due before the fest, and get the bank reference for every payment received.',
+  Stop: 'Tell the fest head today and freeze discretionary spend. Move every open ask to paid-at-booking slots or a 50% advance at signing.',
 };
 
 export interface GlossaryEntry {
@@ -40,9 +40,9 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   slot: { term: 'Paid-at-booking slot', plain: 'A small, fixed-price stall or micro-event (₹35–50k). The booking is confirmed only when the payment arrives.' },
   warm: { term: 'Warm / cold', plain: 'Warm deals came through an intro, a renewal or an inbound form. Cold deals came from cold email or LinkedIn. Warm closes far more often.' },
   weeks: { term: 'T−5', plain: '"T" is fest day. T−5 means 5 weeks before the fest.' },
-  window: { term: 'Payment window', plain: 'W1 = sign early (5+ weeks out) so the invoice clears; W2 = ask for an advance; W3 = slots paid at booking in the last weeks.' },
+  window: { term: 'Payment window', plain: 'W1 = signed by 7 weeks out, so the invoice clears before the fest. W2 = signed 8 to 3 weeks out, with 50% paid at signing. W3 = slots booked 5 to 1 weeks out, paid at booking.' },
   bands: { term: 'Ahead / On track / Behind / Far behind', plain: 'How banked cash compares with "expected by now": within 10% is on track, 10–40% short is behind, more than 40% short is far behind.' },
-  bets: { term: 'The five plays', plain: 'Renewals, warm intros, the intent pilot, paid-at-booking slots and advance terms: the five ways this season raises pre-fest cash.' },
+  bets: { term: 'The five plays', plain: 'Renewals, warm intros, the funded-startup pilot, paid-at-booking slots and advance terms: the five ways this season raises pre-fest cash.' },
 };
 
 /** "E1 Renewal with proof report" → "Renewal with proof report". */
@@ -54,7 +54,7 @@ export function plainCampaign(name: string | null | undefined): string {
 export const BET_PLAIN: Record<string, string> = {
   E1: 'Renewals',
   E2: 'Warm intros',
-  E3: 'Intent pilot',
+  E3: 'Funded-startup pilot',
   E4: 'Paid-at-booking slots',
   E5: 'Advance terms',
 };

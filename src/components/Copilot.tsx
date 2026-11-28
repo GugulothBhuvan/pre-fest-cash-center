@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Bot, Check, ChevronDown, Cpu, Send, Trash2, X } from 'lucide-react';
+import { AlertTriangle, Check, ChevronDown, Cpu, MessageSquarePlus, Send, Sparkles, Trash2, UserPlus, X } from 'lucide-react';
 import { useStore } from '../state/store';
 import { routeOffline, type RouterMemory } from '../copilot/offline';
 import { seasonPhase } from '../copilot/playbook';
@@ -20,7 +20,7 @@ interface Msg {
 
 const CHAT_KEY = (id: string) => `growth-center:v1:chat:${id}`;
 const STARTERS: Record<string, string[]> = {
-  bengaluru2026: ['What should I do today?', 'Who owes us money before the fest?', "We're behind on cash: what now?", 'A sponsor says no budget. What do I say?'],
+  bengaluru2026: ['What should I do today?', 'Who owes us money before the fest?', "We're behind on cash: what now?", 'Who is overloaded on the team?', 'A sponsor says no budget. What do I say?'],
   campusfest2025: ['Show the funnel as of 15 Mar', 'Warm vs cold channels', 'Which deals are stalled?', 'When did 2025 sponsors pay?'],
 };
 
@@ -159,12 +159,14 @@ export default function Copilot({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="card flex h-full flex-col overflow-hidden !rounded-none xl:!rounded-[10px]">
-      <div className="flex items-center gap-2 border-b px-3 py-2.5" style={{ borderColor: 'var(--border)' }}>
-        <Bot size={16} style={{ color: 'var(--accent)' }} />
+    <div className="flex h-full flex-col overflow-hidden" style={{ background: 'var(--surface)' }}>
+      <div className="flex items-center gap-2.5 border-b px-4 py-3" style={{ borderColor: 'var(--border)', paddingTop: 'max(12px, env(safe-area-inset-top))' }}>
+        <span className="grad-bg flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]" style={{ boxShadow: 'var(--shadow-btn)' }}>
+          <Sparkles size={17} />
+        </span>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[13px] font-semibold">AI Cash Copilot</div>
-          <div className="faint truncate text-[11px]" title="Every number comes from a deterministic tool run on the live, edited data">Numbers come from tools, with row ids</div>
+          <div className="display truncate text-[15px] font-semibold">AI Copilot</div>
+          <div className="faint truncate text-[11.5px]" title="Every number comes from a deterministic tool run on the live, edited data">Answers from our data, with row ids</div>
         </div>
         {online ? (
           <span title={`Gemini model: ${mode.model}`}>
@@ -197,13 +199,27 @@ export default function Copilot({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      <div className="flex-1 space-y-3 overflow-y-auto px-3 py-3" aria-live="polite">
+      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
         {list.length === 0 && (
-          <div className="text-[12.5px]">
-            <p className="muted">Ask about cash, stalled deals, channels or what-ifs. Every number cites row ids; anything not in the data is refused, not guessed.</p>
-            <div className="mt-3 grid gap-1.5">
+          <div className="text-[13px]">
+            <div className="rounded-2xl p-4" style={{ background: 'var(--accent-soft)' }}>
+              <div className="display text-[17px] font-semibold" style={{ color: 'var(--accent-ink)' }}>
+                {s.me && s.me !== 'Sponsorship lead' ? `Hi ${s.me.split(' ')[0]}, what do you need?` : 'What do you need?'}
+              </div>
+              <p className="muted mt-1 text-[12.5px]">Cash, stuck deals, payments, pitches, workload. Every number cites row ids; anything not in the data is refused, not guessed.</p>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button className="btn !justify-start !text-[12.5px]" onClick={() => s.setActivity({ kind: 'log' })}>
+                <MessageSquarePlus size={14} style={{ color: 'var(--accent)' }} /> Log activity
+              </button>
+              <button className="btn !justify-start !text-[12.5px]" onClick={() => s.setActivity({ kind: 'lead' })}>
+                <UserPlus size={14} style={{ color: 'var(--accent)' }} /> New lead
+              </button>
+            </div>
+            <div className="lbl mb-1.5 mt-4">Try asking</div>
+            <div className="grid gap-1.5">
               {(STARTERS[key] ?? []).map((q) => (
-                <button key={q} className="rounded-md border px-3 py-2 text-left text-[12.5px] font-medium hover:bg-[var(--surface-2)]" style={{ borderColor: 'var(--border)' }} onClick={() => ask(q)}>
+                <button key={q} className="rounded-xl border px-3 py-2.5 text-left text-[13px] font-medium transition hover:border-[var(--accent-line)] hover:bg-[var(--surface-2)]" style={{ borderColor: 'var(--border)' }} onClick={() => ask(q)}>
                   {q}
                 </button>
               ))}
@@ -214,11 +230,11 @@ export default function Copilot({ onClose }: { onClose: () => void }) {
         {list.map((m, i) => (
           <div key={i} className={m.role === 'user' ? 'flex justify-end' : ''}>
             {m.role === 'user' ? (
-              <div className="max-w-[85%] rounded-lg px-3 py-1.5 text-[13px] text-white" style={{ background: 'var(--accent)' }}>
+              <div className="max-w-[85%] rounded-2xl rounded-br-md px-3.5 py-2 text-[13px] text-white" style={{ background: 'var(--grad)' }}>
                 {m.text}
               </div>
             ) : (
-              <div className="rounded-lg border px-3 py-2" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+              <div className="rounded-2xl rounded-tl-md border px-3.5 py-2.5" style={{ borderColor: 'var(--border)', background: 'var(--surface-3)' }}>
                 {m.error && (
                   <div className="mb-1.5 flex items-start gap-1.5 text-[11.5px]" style={{ color: 'var(--serious)' }}>
                     <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {m.error}
@@ -286,7 +302,7 @@ export default function Copilot({ onClose }: { onClose: () => void }) {
         <div ref={endRef} />
       </div>
 
-      <div className="border-t px-3 py-2.5" style={{ borderColor: 'var(--border)' }}>
+      <div className="border-t px-4 py-3" style={{ borderColor: 'var(--border)', paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
         <div className="mb-2 flex flex-wrap gap-1.5">
           {(SUGGEST[key] ?? []).slice(0, list.length ? 3 : 0).map((q) => (
             <button key={q} className="chip shrink-0 !font-sans !text-[11.5px]" onClick={() => ask(q)}>
@@ -301,7 +317,7 @@ export default function Copilot({ onClose }: { onClose: () => void }) {
             ask(input);
           }}
         >
-          <input className="input flex-1" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask a question or a follow-up…" aria-label="Ask the copilot" />
+          <input className="input flex-1 !rounded-xl" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about cash, deals, payments…" aria-label="Ask the copilot" />
           <button className="btn btn-primary" type="submit" disabled={busy || !input.trim()} aria-label="Send">
             <Send size={14} />
           </button>

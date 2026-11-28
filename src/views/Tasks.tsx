@@ -139,7 +139,7 @@ export default function Tasks() {
                           {opp ? ` · ${opp.brand_name}` : ''}
                         </button>
                       )}
-                      {t.source !== 'manual' && <Tag>{t.source === 'copilot' ? 'copilot' : 'stall drawer'}</Tag>}
+                      {t.source !== 'manual' && <Tag>{t.source === 'copilot' ? 'from copilot' : 'from deal check'}</Tag>}
                     </div>
                   </div>
                   <div className="flex shrink-0 gap-1">

@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import * as XLSX from 'xlsx';
 import { buildDataset } from '../src/data/convert';
 
-const src = process.argv[2] ?? process.env.SPONSOR_XLSX ?? '/home/claude/in/zip/Sponsor Dataset.xlsx';
+const src = process.argv[2] ?? process.env.SPONSOR_XLSX ?? 'Sponsor Dataset.xlsx';
 const out = resolve(import.meta.dirname ?? '.', '../src/data/campusfest2025.json');
 const wb = XLSX.read(readFileSync(src), { type: 'buffer', cellDates: false });
 const sheets: Record<string, Record<string, unknown>[]> = {};

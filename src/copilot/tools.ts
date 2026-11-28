@@ -68,6 +68,7 @@ export type ToolName =
   | 'get_deliverables'
   | 'get_last_season'
   | 'plan_targets'
+  | 'team_workload'
   | 'not_in_data';
 
 /** What each known season's dataset records, so a question about another year is answered honestly. */
@@ -134,6 +135,10 @@ export function fieldAvailability(ds: CleanDataset) {
       'sponsor tier',
       'NPS / sponsor satisfaction',
       'deliverable fulfilment',
+      'activation visitor uplift (footfall at sponsor stalls)',
+      'competitor fests and who sponsors them',
+      'student demographics (year, branch, hometown)',
+      'weather or event-day attendance',
     ],
   };
 }
@@ -144,6 +149,10 @@ const NOT_IN_DATA_HINTS: Record<string, string> = {
   cac: 'There is no spend or cost table, so CAC and cost per lead cannot be computed. Attempts per channel are available as an effort proxy.',
   revenue: 'No firmographics are recorded beyond industry.',
   tier: 'All opportunities are festival partnerships; no tier field exists.',
+  footfall: 'Activations link a brand to an attendee campaign, but visitor counts at stalls are not recorded. Treat any uplift number as an ASSUMPTION.',
+  competitor: 'No data on other fests. Last season (2025) is the only benchmark in the app.',
+  demographic: 'No student profile data. Audience is described only at campaign level.',
+  weather: 'No event-day or weather data is recorded.',
 };
 
 let prevSeason: CleanDataset | null = null;
@@ -880,6 +889,43 @@ export const TOOLS: Record<ToolName, (args: Args, ctx: ToolContext) => ToolResul
             : null,
       },
       cite: ['playbook:v6', ...(goalInData && hNow.target_version ? [`target:${hNow.target_version}`] : [])],
+    };
+  },
+
+  team_workload(args, ctx) {
+    const asOf = asOfArg(args, ctx);
+    const snap = snapshot(ctx.ds, asOf);
+    const stuckIds = new Set(staleDeals(ctx.ds, asOf).map((o) => o.opportunity_id));
+    const names = [...new Set(snap.opps.map((o) => o.owner_name))].filter(Boolean).sort();
+    const rows = names.map((name) => {
+      const m = snap.opps.filter((o) => o.owner_name === name);
+      const open = m.filter((o) => o.open);
+      const conf = m.filter((o) => o.stage === 'partner_confirmed');
+      const stuck = open.filter((o) => stuckIds.has(o.opportunity_id));
+      return {
+        owner: name,
+        open_deals: open.length,
+        open_value_inr: open.reduce((t, o) => t + o.proposed_value_inr, 0),
+        confirmed_deals: conf.length,
+        confirmed_value_inr: conf.reduce((t, o) => t + o.confirmed_value_inr, 0),
+        stuck_deals: stuck.map((o) => o.opportunity_id),
+        open_tasks: ctx.tasks.filter((t) => t.status === 'open' && t.owner === name).length,
+      };
+    });
+    const avg = rows.length ? rows.reduce((t, r) => t + r.open_deals, 0) / rows.length : 0;
+    const overloaded = rows.filter((r) => r.open_deals >= Math.max(4, avg * 1.4) || r.stuck_deals.length >= 3).map((r) => r.owner);
+    const lightest = [...rows].sort((a, b) => a.open_deals - b.open_deals)[0]?.owner ?? null;
+    return {
+      ok: true,
+      data: {
+        as_of: asOf,
+        people: rows,
+        average_open_deals: Math.round(avg * 10) / 10,
+        overloaded,
+        most_room: lightest,
+        rule: 'Overloaded = at least 4 open deals and 40% above the team average, or 3+ stuck deals. The head can reassign on the Team page.',
+      },
+      cite: rows.flatMap((r) => r.stuck_deals),
     };
   },
 

@@ -144,6 +144,10 @@ const NOT_RECORDED_PATTERNS: Array<[RegExp, string]> = [
   [/\b(revenue|turnover|employees|headcount|company size|funding)\b/i, 'brand revenue / company size'],
   [/\b(tier|title sponsor tier|gold|platinum)\b/i, 'sponsor tier'],
   [/\b(nps|satisfaction|rating)\b/i, 'NPS / satisfaction'],
+  [/\b(footfall|visitor uplift|visitors? at (the )?stalls?|stall traffic)\b/i, 'activation footfall'],
+  [/\b(competitor|other fests?|rival fests?)\b/i, 'competitor fests'],
+  [/\b(demographic\w*|student profile|hometown|which branch)\b/i, 'student demographics'],
+  [/\b(weather|rain)\b/i, 'weather'],
   [/\b(churn\w*|retention rate|lifetime value|ltv|likely to (renew|return|come back))\b/i, 'churn / renewal likelihood'],
 ];
 const PAYMENT_WORDS = /\b(banked|bank|received|receipts?|collect\w*|invoic\w*|utr|advance|paid|pay|pays|payments?|wired|in the bank)\b/i;

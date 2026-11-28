@@ -49,7 +49,7 @@ export const OVERVIEW = {
 export const PLAYS = [
   { id: 'E1', name: 'Renewals', what: 'Renew the 24 sponsors from 2025, leading with their proof report.', plan_uplift: '+₹2.95L', who: 'Returning sponsors', when: 'Contact by 12 weeks out; sign in the early-close window (12–7 weeks out).' },
   { id: 'E2', name: 'Warm intros', what: 'Alumni, creator and sponsor-referral intros plus inbound. Warm converts at 54.5%; cold at 0%.', plan_uplift: '+₹2.27L', who: 'Funded startups, referred brands', when: 'All season; target warm leads every week.' },
-  { id: 'E3', name: 'Intent pilot', what: 'A low-cost pilot for 40 funded startups/D2C brands: tracked student sign-ups or sampling.', plan_uplift: '+₹0.10L', who: 'Funded startups / D2C', when: 'Launch 12–8 weeks out; read engagement by 8 weeks out.' },
+  { id: 'E3', name: 'Funded-startup pilot', what: 'A low-cost pilot for 40 funded startups/D2C brands: tracked student sign-ups or sampling.', plan_uplift: '+₹0.10L', who: 'Funded startups / D2C', when: 'Launch 12–8 weeks out; read engagement by 8 weeks out.' },
   { id: 'E4', name: 'Paid-at-booking slots', what: 'Fixed-price stalls or micro-events at ₹35–50k. The booking is confirmed only when payment arrives.', plan_uplift: '+₹4.50L', who: 'Local businesses; any brand with "no budget"', when: 'Final 5 weeks (5–1 weeks out).' },
   { id: 'E5', name: 'Advance terms', what: 'Every proposal asks for 50% at signing. Perk: prime booth + 10% bonus inventory, or a 60% milestone invoice at 6 weeks out.', plan_uplift: '+₹1.06L', who: 'Every new proposal', when: 'From the advance window (8–3 weeks out); read on the first 15 proposals.' },
 ];
@@ -71,12 +71,12 @@ export const PERSONAS: Record<PersonaKey, { name: string; plays: string[]; who: 
   },
   startup: {
     name: 'Funded startup / D2C brand',
-    plays: ['E3 Intent pilot', 'E2 Warm intros', 'E5 Advance terms'],
+    plays: ['E3 Funded-startup pilot', 'E2 Warm intros', 'E5 Advance terms'],
     who: 'Recently funded startups and direct-to-consumer brands that want student users.',
     pitch: [
       'Get in through a warm intro (alumni, investor or creator), never cold.',
       'Lead with outcomes they track: student sign-ups, app installs, sampling, with a verified-attendee floor.',
-      'Start with the intent pilot if they are unsure, then upsell to a partnership.',
+      'Start with the funded-startup pilot if they are unsure, then upsell to a partnership.',
       'Ask for 50% at signing with the prime-booth perk.',
     ],
     channel: 'Warm intro, then a 15-minute call with a one-page proof pack.',
@@ -158,7 +158,7 @@ export const OBJECTIONS: Array<{ objection: string; reply: string[]; avoid: stri
     objection: 'Not sure it will work for us (ROI)',
     reply: [
       'Send the proof pack and promise a verified-attendee floor with pro-rata credit if missed.',
-      'Offer the intent pilot first for startups, then upsell.',
+      'Offer the funded-startup pilot first for startups, then upsell.',
     ],
     avoid: 'Do not promise outcomes the fest cannot control (installs, sales).',
   },
@@ -176,7 +176,7 @@ export const PACKAGES = [
   { name: 'Paid-at-booking slot', price: '₹35–50k', detail: 'A turnkey stall or micro-event. Payment is the booking; benefits release on receipt.' },
   { name: 'Partnership', price: 'Priced per proposal (2025 average ₹83k cash per deal; larger deals around ₹2L)', detail: 'Branding, booth, stage/social mentions, verified-attendee floor, post-fest proof report.' },
   { name: 'Advance perk (any partnership)', price: '50% at signing', detail: 'Prime booth location and 10% bonus inventory, or a 60% milestone invoice 6 weeks out.' },
-  { name: 'Intent pilot', price: 'Low cost', detail: 'Tracked student sign-ups or sampling for funded startups; the door-opener for a partnership.' },
+  { name: 'Funded-startup pilot', price: 'Low cost', detail: 'Tracked student sign-ups or sampling for funded startups; the door-opener for a partnership.' },
 ];
 
 /** Week-by-week season plan, 16 weeks out to the fest. */
@@ -196,7 +196,7 @@ export const SEASON_PLAN: Array<{ weeks_out: string; phase: string; focus: strin
     phase: 'Early close (W1)',
     focus: [
       'Close renewals and warm deals early so invoices clear before the fest.',
-      'Launch the intent pilot to 40 funded startups.',
+      'Launch the funded-startup pilot to 40 funded startups.',
       'Track warm leads every week against the plan.',
     ],
   },

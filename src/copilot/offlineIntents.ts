@@ -193,6 +193,17 @@ export function routeNewIntents(
     return done(`Season plan:\n${SEASON_PLAN.map((r) => `• ${r.weeks_out === 'Fest week' || r.weeks_out === 'After' ? r.weeks_out : `${r.weeks_out} weeks out`} (${r.phase}): ${r.focus.slice(0, 2).join(' ')}`).join('\n')}` + PLAYBOOK_TAG);
   }
 
+  // F0. Team workload.
+  if (/\b(workload|overloaded|who has (the most|too many)|rebalance|reassign|who has room|team load|spread (the )?deals)\b/.test(l)) {
+    const r = call('team_workload', { as_of: asOf });
+    const d = r.data as { people: Array<{ owner: string; open_deals: number; open_value_inr: number; confirmed_value_inr: number; stuck_deals: string[]; open_tasks: number }>; overloaded: string[]; most_room: string | null; average_open_deals: number };
+    const L = (n: number) => `₹${(n / 100000).toFixed(1)}L`;
+    return done(
+      `Team workload (average ${d.average_open_deals} open deals each):\n${d.people.map((p) => `• ${p.owner}: ${p.open_deals} open (${L(p.open_value_inr)}), ${L(p.confirmed_value_inr)} confirmed, ${p.stuck_deals.length} stuck, ${p.open_tasks} tasks`).join('\n')}` +
+        (d.overloaded.length ? `\nOverloaded: ${d.overloaded.join(', ')}. Move their stuck deals to ${d.most_room ?? 'someone with room'} on the Team page.` : '\nNobody is overloaded.'),
+    );
+  }
+
   // F. My day.
   if (/\b(my day|what should i (do|work on|focus on)|my (priorities|tasks|to-?do)|today'?s (plan|priorities)|what('?s| is) on my plate|where do i start)\b/.test(l) || /\bi'?m [A-Z]/.test(q) && /\btoday\b/.test(l)) {
     const r = call('get_my_day', { as_of: asOf, owner: owner ?? ctx.me });
@@ -205,7 +216,7 @@ export function routeNewIntents(
         (d.priorities.length ? d.priorities.slice(0, 5).map((p) => `${p.rank}. ${p.action}: ${p.deal_ids.slice(0, 5).join(', ')} (${lakh(p.inr)}). ${p.why}`).join('\n') : 'Nothing urgent in the data.') +
         (d.tasks_open.length ? `\nOpen tasks: ${d.tasks_open.slice(0, 4).map((t) => `${t.title} (due ${shortDate(t.deadline)}${t.overdue ? ', overdue' : ''})`).join('; ')}.` : '') +
         `\n${d.open_deals.count} open deals worth ${lakh(d.open_deals.proposed_value_inr)}.` +
-        (!owner && !ctx.me ? '\nTip: pick your name in "I am" (or say "I\'m Nisha") to see only your list.' : '') +
+        (!owner && !ctx.me ? '\nTip: say "I\'m Nisha" to see one person\'s list.' : '') +
         evidence(ctx, asOf) +
         sources(r.cite),
       { followups: ['Create a task for that', 'Draft a payment reminder'] },

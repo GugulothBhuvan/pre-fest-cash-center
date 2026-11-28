@@ -174,6 +174,11 @@ export const TOOL_DECLARATIONS = [
     },
   },
   {
+    name: 'team_workload',
+    description: 'Per person: open deals and value, confirmed deals and value, stuck deals, open tasks; who is overloaded and who has the most room. Use for workload, rebalancing or reassigning questions. Only the head can reassign, on the Team page (not the Deals page); you cannot reassign.',
+    parameters: { type: 'OBJECT', properties: { as_of: AS_OF } },
+  },
+  {
     name: 'not_in_data',
     description: 'Call this when the user asks about a field the dataset does not record (e.g. payments/receipts in 2025, city, CAC, spend, revenue, tier). Returns what is and is not available.',
     parameters: { type: 'OBJECT', properties: { field: S('The missing field the user asked about') }, required: ['field'] },

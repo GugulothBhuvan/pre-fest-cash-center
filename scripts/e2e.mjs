@@ -1,9 +1,9 @@
 // End-to-end smoke: edit → recompute → persist → reset; upload valid XLSX and invalid CSV.
 import { chromium } from 'playwright-core';
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173';
-const XLSX_PATH = process.env.SPONSOR_XLSX ?? '/home/claude/in/zip/Sponsor Dataset.xlsx';
+const XLSX_PATH = process.env.SPONSOR_XLSX ?? 'Sponsor Dataset.xlsx';
 const BAD_CSV = process.env.BAD_CSV ?? '/tmp/e2e/opportunity_history.csv';
-const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const b = await chromium.launch({ executablePath: process.env.CHROME ?? (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/google-chrome'), args: ['--no-sandbox'] });
 const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
 const errors = [];
 p.on('pageerror', (e) => errors.push(e.message));

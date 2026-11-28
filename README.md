@@ -74,6 +74,20 @@ The bets are ranked by **pre-fest cash per hour of team effort**, a cash-first v
 
 Each bet fixes a named root cause (RC1–RC5) from the 2025 audit and has a leading signal with Scale/Hold/Change/Stop bands, read in its decision week. The Alerts view and the copilot's `get_signals` tool show those signals live.
 
+## Sign-in and roles
+
+The app signs people in with Supabase Auth and shows each role a different app:
+
+| Role | Label in the app | Sees | Can do |
+|---|---|---|---|
+| `head` | Head of Spons | Whole team: Home, Team, Pipeline, Tasks, Alerts, plus Overview, Cash curve and What works | Switch dataset and as-of date, upload, reset, edit deals, reassign stuck deals on the Team page |
+| `core_member` | Core | Their own to-dos plus team numbers and the analyst pages | Edit their deals, log activity, add leads |
+| `associate` | Coordinator | My day, their own deals and tasks | Log activity and add leads for themselves; cannot edit deal stages or values |
+
+Demo accounts (shared, demo data only): `head@demo.test`, `core@demo.test`, `associate@demo.test`, password `demo1234`. The login screen has one-click buttons for each.
+
+**New lead** and **Log activity** (Home, My day, Pipeline, Team and the copilot panel) add rows to the dataset overlay: a new lead creates a brand, contact, deal at Prospecting and a first touch; a logged activity adds an interaction and can move the deal forward. Both feed the funnel, the bet signals (for example, a new E2 lead counts towards warm leads per week) and the copilot straight away.
+
 ## Setup
 
 ```bash
@@ -91,6 +105,8 @@ npm run data         # xlsx → src/data/campusfest2025.json, then plan config �
 npm run data:plan    # only the synthetic 2026 dataset (after editing src/data/plan2026.config.json)
 SPONSOR_XLSX="/path/to/Sponsor Dataset.xlsx" npm run data
 ```
+
+On Windows PowerShell: `$env:SPONSOR_XLSX="C:\path\to\Sponsor Dataset.xlsx"; npm run data`. Without it, the script looks for `Sponsor Dataset.xlsx` in the project folder.
 
 The generated JSON is committed, so builds (including Vercel) do not need the workbook.
 
@@ -199,7 +215,8 @@ The drawer opens from any deal id. A recorded `stall_reason` decides the cause. 
 | `get_timeline(as_of)` | Days and weeks to the fest, and the T−N label |
 | `what_if(changes, assumptions, collect_inr?, by_date?)` | Before, after and delta. Never saved. `collect_inr` + `by_date` ("collect ₹2L by T−4") give the band at that date, where the money comes from (unverified receipts first, then invoices due), and the projection uplift. Assumptions include pre-fest share, advance accept rate, slot fill and warm win rate. |
 | `create_task(...)` | A **proposal** only. The UI shows Confirm / Cancel. |
-| `not_in_data(field)` | A refusal that lists what is and is not recorded (payments in 2025, city, CAC, spend, revenue, tier, NPS) |
+| `team_workload(as_of)` | Per person: open deals and value, confirmed value, stuck deals and open tasks; who is overloaded and who has the most room |
+| `not_in_data(field)` | A refusal that lists what is and is not recorded (payments in 2025, city, CAC, spend, revenue, tier, NPS, stall footfall, competitor fests, student demographics, weather) |
 
 - **Offline mode** has no key. A deterministic intent router (`src/copilot/offline.ts`) calls the same tools. It remembers the topic, last tool, arguments, deal and recommendation, so the spec workflow works end to end: "We're behind on cash: what now?" → "why?" → "what should we do?" → "create a task for that". Every answer leads with the conclusion and ends with an `Evidence:` line.
 - **AI mode:** Gemini uses function calling with temperature 0.1 under a system prompt that requires tool-only numbers, citations, `lookup_brand` before naming a brand, and `not_in_data` for anything not recorded. Calls retry once, then use the fallback model. If AI still fails, the app answers that question offline and says so.
@@ -215,16 +232,17 @@ Transcripts:
 - **2026 (SYNTHETIC, v6):** every account, deal and payment is an illustrative mid-campaign scenario in `src/data/plan2026.config.json`: 113 accounts and 48 deals tagged E1–E4, with E5 advance terms on proposals and windows W1/W2/W3. Data runs through 2026-03-07 (T−5) and the fest is 2026-04-11. Goals are 45 deals and ₹15.88L banked. At the default as-of the signals show 3 Hold and 3 Change. Renewal brands reuse the fictional 2025 labels. The strategy numbers are to be finalised. Edit the config and run `npm run data:plan`; the generator validates dates, stages, windows and receipt rules.
 - **Projection factors** (see *Assumptions* above) are tagged DATA, PRIMARY or ASSUMPTION in the UI and live in `src/config/thresholds.ts`. Pre-fest share is an assumption because there is no real payment data.
 - **Uploads** are parsed in the browser with SheetJS 0.18.5, the npm build (the CDN build was not reachable here). Treat untrusted workbooks with care.
-- **Storage:** edits, tasks and the chat are browser-local in `localStorage`. There is no multi-user database or sync.
+- **Storage:** Supabase holds only sign-in and the `profiles` table (name, owner name, role). Deal edits, tasks, new leads, logged activity and the chat are saved per dataset in the browser's `localStorage`, so two people on different devices do not see each other's changes. Reset clears them for that dataset.
+- **Tax:** all amounts are gross. GST on sponsorship invoices and TDS that sponsors deduct before paying are not modelled, so a real bank receipt can be lower than the invoiced amount.
 - **Copilot:** offline routing covers known intents and says so for anything else; truly open questions need AI mode. Gemini answers vary run to run, but every number comes from a tool.
 
 ## Testing
 
 | Command | What it covers |
 |---|---|
-| `npm test` | 34 tests in 4 files (33 pass, 1 skipped), including v6 threshold parity with `slides_content_v6.json`: Python parity, no leakage, 2026 generator invariants, xlsx-to-JSON reconversion, API handler and browser tool loop with a mocked Gemini, and the offline transcript with assertions |
+| `npm test` | 38 tests in 5 files (37 pass, 1 skipped), including v6 threshold parity with `slides_content_v6.json`: Python parity, no leakage, 2026 generator invariants, xlsx-to-JSON reconversion, API handler and browser tool loop with a mocked Gemini, and the offline transcript with assertions |
 | `npm run build` | Type-check and production build |
 | `node scripts/e2e.mjs` | Against `npm run preview`: edit → recompute → persist → reset, an invalid CSV shows errors, the valid XLSX reproduces ₹22.4L, no page errors |
 | `node scripts/screenshots.mjs` | Key views at 1280 px and 390 px, light and dark, into `docs/screenshots/`. Fails on any console error. |
 
-The Playwright scripts use `playwright-core` with a system Chrome (`CHROME=/usr/bin/google-chrome` by default).
+The Playwright scripts use `playwright-core` with a system Chrome found by platform (Windows, macOS or Linux default install path). Set `CHROME` to override it, and `SPONSOR_XLSX` (default `./Sponsor Dataset.xlsx`) for the workbook.

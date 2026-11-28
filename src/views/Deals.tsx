@@ -1,20 +1,23 @@
 import { useMemo, useState } from 'react';
-import { Bot, Check, ClipboardPlus, Pencil, Search, Stethoscope, Undo2 } from 'lucide-react';
+import { Bot, Check, ClipboardPlus, Columns3, List, MessageSquarePlus, Pencil, Search, Stethoscope, Undo2, UserPlus } from 'lucide-react';
 import { LEAD, useStore } from '../state/store';
 import { useAuth } from '../auth/AuthContext';
 import { addDays } from '../engine/engine';
 import { Term } from '../components/Guide';
 import { isStalled, snapshot } from '../engine/engine';
 import { CAUSE_LABEL } from '../engine/stall';
-import { ALL_STAGES, STALL_CAUSES, type PaymentTerms, type StallCause } from '../engine/types';
+import { ALL_STAGES, STAGE_ORDER, STALL_CAUSES, type PaymentTerms, type StallCause } from '../engine/types';
 import { NotRecorded } from '../components/ui';
 import { inr, lakh, shortDate, STAGE_LABEL } from '../lib/format';
+import { initials, personColor } from '../lib/people';
+import type { OppSnap } from '../engine/engine';
 
 export default function Deals() {
-  const { live, asOf, editDeal, edits, undoLastEdit, openDeal, me, addTask, askCopilot, notify } = useStore();
+  const { live, asOf, editDeal, edits, undoLastEdit, openDeal, me, addTask, askCopilot, notify, setActivity } = useStore();
   const { role, ownerName } = useAuth();
   const isAssociate = role === 'associate';
   const [editing, setEditing] = useState(false);
+  const [view, setView] = useState<'board' | 'list'>(() => (typeof window !== 'undefined' && window.innerWidth < 640 ? 'list' : 'board'));
   const snap = useMemo(() => snapshot(live, asOf), [live, asOf]);
   const owners = useMemo(() => [...new Set(live.tables.opp_history.map((h) => h.owner_name))].sort(), [live]);
   const [q, setQ] = useState('');
@@ -66,6 +69,15 @@ export default function Deals() {
             <input type="checkbox" checked={showPay} onChange={(e) => setShowPay(e.target.checked)} /> Payment fields
           </label>
         )}
+        {!editing && (
+          <div role="group" aria-label="View" className="flex overflow-hidden rounded-[10px] border" style={{ borderColor: 'var(--border-strong)' }}>
+            {(['board', 'list'] as const).map((v) => (
+              <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className="inline-flex min-h-[38px] items-center gap-1.5 px-3 text-[13px] font-semibold" style={view === v ? { background: 'var(--accent-soft)', color: 'var(--accent-ink)' } : { color: 'var(--text-2)' }}>
+                {v === 'board' ? <Columns3 size={14} /> : <List size={14} />} {v === 'board' ? 'Board' : 'List'}
+              </button>
+            ))}
+          </div>
+        )}
         <span className="muted num ml-auto text-xs">
           {rows.length} deals{editing ? ` · changes apply from ${shortDate(asOf)}` : ''}
         </span>
@@ -74,6 +86,12 @@ export default function Deals() {
             <Undo2 size={14} /> Undo ({edits.length})
           </button>
         )}
+        <button className="btn" onClick={() => setActivity({ kind: 'log' })} title="Log a reply, meeting or intro">
+          <MessageSquarePlus size={14} /> <span className="hidden sm:inline">Log activity</span>
+        </button>
+        <button className="btn btn-primary" onClick={() => setActivity({ kind: 'lead' })}>
+          <UserPlus size={14} /> <span className="hidden sm:inline">New lead</span>
+        </button>
         {/* Associates cannot edit deals */}
         {!isAssociate && (
           <button className={`btn ${editing ? 'btn-primary' : ''}`} onClick={() => setEditing((e) => !e)} aria-pressed={editing}>
@@ -90,7 +108,9 @@ export default function Deals() {
         )}
       </div>
 
-      {!editing && (
+      {!editing && view === 'board' && <Board rows={rows} stage={stage} onOpen={openDeal} edited={edited} />}
+
+      {!editing && view === 'list' && (
         <ul className="grid gap-2" aria-label="Deals">
           {rows.length === 0 && <li className="card muted px-4 py-6 text-center text-[13px]">No deals match. Try "All owners" or "All stages".</li>}
           {rows.map((o) => {
@@ -406,4 +426,57 @@ function NumCell({ value, onCommit, label, small, money }: { value: number; onCo
 
 function DateCell({ value, onCommit, label }: { value: string | null; onCommit: (v: string | null) => void; label: string }) {
   return <input type="date" className="input num w-[132px]" aria-label={label} value={value ?? ''} onChange={(e) => onCommit(e.target.value || null)} />;
+}
+
+function Board({ rows, stage, onOpen, edited }: { rows: OppSnap[]; stage: string; onOpen: (id: string) => void; edited: Set<string> }) {
+  const cols = stage === 'all' ? [...STAGE_ORDER, 'lost' as const] : stage === 'open' ? STAGE_ORDER.filter((x) => x !== 'partner_confirmed') : [stage];
+  return (
+    <div className="scroll-x no-scrollbar -mx-4 snap-x snap-mandatory px-4 sm:mx-0 sm:px-0">
+      <div className="grid auto-cols-[minmax(260px,1fr)] grid-flow-col gap-3 pb-2">
+        {cols.map((st) => {
+          const list = rows.filter((o) => o.stage === st).sort((a, b) => Number(isStalled(b)) - Number(isStalled(a)) || b.proposed_value_inr - a.proposed_value_inr);
+          const total = list.reduce((n, o) => n + (o.stage === 'partner_confirmed' ? o.confirmed_value_inr : o.proposed_value_inr), 0);
+          return (
+            <section key={st} className="flex min-w-0 snap-start flex-col rounded-2xl p-2.5" style={{ background: 'var(--surface-3)' }} aria-label={STAGE_LABEL[st] ?? st}>
+              <header className="flex items-center justify-between gap-2 px-1.5 pb-2 pt-1">
+                <span className="text-[13.5px] font-semibold">
+                  {STAGE_LABEL[st] ?? st} <span className="faint num font-medium">{list.length}</span>
+                </span>
+                <span className="num faint text-[12px] font-semibold">{lakh(total)}</span>
+              </header>
+              <ul className="grid max-h-[68vh] content-start gap-2 overflow-y-auto pr-0.5">
+                {list.length === 0 && <li className="faint rounded-xl border border-dashed px-3 py-4 text-center text-[12.5px]" style={{ borderColor: 'var(--border-strong)' }}>Nothing here</li>}
+                {list.map((o) => {
+                  const stuck = isStalled(o);
+                  const value = o.stage === 'partner_confirmed' ? o.confirmed_value_inr : o.proposed_value_inr;
+                  return (
+                    <li key={o.opportunity_id}>
+                      <button onClick={() => onOpen(o.opportunity_id)} className="card w-full px-3 py-2.5 text-left transition hover:-translate-y-px" style={stuck ? { borderColor: 'var(--serious)' } : undefined}>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="min-w-0 truncate text-[13.5px] font-semibold">{o.brand_name}</span>
+                          <span className="num shrink-0 text-[13px] font-semibold">{lakh(value)}</span>
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <span className="avatar !h-5 !w-5 !text-[9px]" style={{ background: personColor(o.owner_name) }} title={o.owner_name}>
+                            {initials(o.owner_name)}
+                          </span>
+                          <span className="faint min-w-0 flex-1 truncate text-[12px]">
+                            {o.warm ? 'Warm' : 'Cold'}{o.window ? ` · ${o.window}` : ''}{o.support_type !== 'cash' ? ' · in kind' : ''}
+                          </span>
+                          {edited.has(o.opportunity_id) && <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent)' }} title="Edited" />}
+                        </div>
+                        <div className="mt-1.5 text-[11.5px] font-semibold" style={{ color: stuck ? 'var(--serious)' : 'var(--text-3)' }}>
+                          {stuck ? `Stuck ${o.days_in_stage} days` : `${o.days_in_stage} days in stage`}
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
 }

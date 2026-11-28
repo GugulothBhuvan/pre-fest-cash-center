@@ -17,7 +17,7 @@ export const SCENARIOS = {
 export const IDEAS: Record<string, string> = {
   E1: 'E1 Renewals with proof',
   E2: 'E2 Referral + alumni intros (warm supply)',
-  E3: 'E3 Intent pilot (40 accounts)',
+  E3: 'E3 Funded-startup pilot (40 accounts)',
   E4: 'E4 Paid-at-booking slots',
   E5: 'E5 Advance-gated terms (50% advance)',
 };
@@ -160,7 +160,7 @@ export const SIGNALS: Signal[] = [
   {
     id: 'intent_engaged',
     idea: 'E3',
-    signal: 'Intent pilot accounts engaged, of 40',
+    signal: 'Funded-startup pilot accounts engaged, of 40',
     decisionWeek: 4,
     plan: 8,
     scaleAbove: 9.6,
